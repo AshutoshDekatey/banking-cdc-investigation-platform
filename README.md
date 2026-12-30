@@ -12,6 +12,7 @@ flowchart TD
     PG --> DBT[dbt SQL views]
     AF[Airflow reconciliation] --> SRC
     AF --> PG
+    AF --> Q[Durable investigation requests]
 ```
 
 ## Flagship development — v0.2
@@ -24,7 +25,15 @@ The full local integration gate is:
 bash scripts/integration.sh
 ```
 
-The agent, monitoring dashboards and Kubernetes integration are planned next;
+M1 has passed in the owner's WSL/Compose environment. M2 adds a durable
+request queue and the Airflow orchestration acceptance:
+
+```bash
+bash scripts/m2_integration.sh
+```
+
+See the [M2 runbook and contract](docs/M2.md). The agent, monitoring dashboards
+and Kubernetes integration are planned next;
 the diagram above describes the current streaming foundation, not completed v0.2 AI functionality.
 
 ## Run locally

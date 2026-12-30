@@ -9,6 +9,13 @@
 - 31 authoring tests passed, one DB test skipped; owner-reported M1 Compose
   acceptance PASS (148 matched active rows, replay and backfill unchanged).
 
+- Added additive target-only `ops.investigation_requests` migration, immutable
+  evidence-based request keys, mismatch/failed-payment classification and
+  atomic reconciliation/audit/queue writes.
+- Airflow runs now enqueue requests; the legacy CLI remains opt-in. Added a
+  scheduler-driven M2 verification with intentional quality failures and
+  exact-state/queue checks; native PostgreSQL/Airflow task acceptance passed (41 tests with real PostgreSQL enabled).
+
 ## 0.1.0
 
 - Added the FastAPI transaction service, PostgreSQL schemas, Debezium registration, and three-partition Redpanda CDC topic.

@@ -31,6 +31,7 @@ services:
     volumes:
       - target-data:/var/lib/postgresql/data
       - ./sql/001_target.sql:/docker-entrypoint-initdb.d/001_target.sql:ro
+      - ./sql/002_operations.sql:/docker-entrypoint-initdb.d/002_operations.sql:ro
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -h localhost -U bank -d target"]
       interval: 3s
@@ -139,6 +140,7 @@ services:
       AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://airflow:${AIRFLOW_PASSWORD:-local_airflow_only}@airflow-db/airflow
       AIRFLOW__CORE__EXECUTOR: LocalExecutor
       AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+      BANKING_RECONCILIATION_SCHEDULE: "${BANKING_RECONCILIATION_SCHEDULE:-*/15 * * * *}"
     ports: ["127.0.0.1:8080:8080"]
     depends_on:
       airflow-db: {condition: service_healthy}

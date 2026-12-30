@@ -1,0 +1,71 @@
+{
+  "evidence_origin": "Authoring workspace, native PostgreSQL 16.2 (two disposable instances) and Apache Airflow 2.10.5 DAG.test(), 2026-12-30",
+  "method": "Direct SQL-seeded equivalent 30-payment source/replica workload; migration applied twice; no Docker, Kafka/Debezium transport, or scheduler exercised in this native run.",
+  "tests": {
+    "passed": 41,
+    "skipped": 0
+  },
+  "dag_outcomes": [
+    {
+      "dag": "banking_reconciliation",
+      "state": "success",
+      "compare": "success",
+      "report": "success",
+      "check_quality": "success"
+    },
+    {
+      "dag": "banking_reconciliation",
+      "state": "failed",
+      "compare": "success",
+      "report": "success",
+      "check_quality": "failed"
+    },
+    {
+      "dag": "banking_reconciliation",
+      "state": "failed",
+      "compare": "success",
+      "report": "success",
+      "check_quality": "failed"
+    },
+    {
+      "dag": "banking_backfill",
+      "state": "success",
+      "compare": "success",
+      "report": "success",
+      "check_quality": "success"
+    },
+    {
+      "dag": "banking_reconciliation",
+      "state": "success",
+      "compare": "success",
+      "report": "success",
+      "check_quality": "success"
+    }
+  ],
+  "NATIVE_M2_ACCEPTANCE": {
+    "audit_run_ids": [
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "checks": {
+      "duplicate_requests": 0,
+      "failed_payment_requests": 9,
+      "investigation_history_preserved": true,
+      "mismatch_detected": true,
+      "mismatch_requests": 1,
+      "repair_restored_exact_state": true,
+      "repeated_trigger_unchanged": true
+    },
+    "missing_transaction_id": "4b98c409-bfcb-5847-a67f-ace9064c3732",
+    "pending_requests": 10,
+    "source_active": 27,
+    "state_fingerprint": "cb34bda9ba9740394bde2327d04b870c7c157619f0272796abef08ad8da93d32",
+    "status": "PASS",
+    "target_active": 27,
+    "target_deleted": 3
+  },
+  "remaining_gate": "Owner runs scripts/m2_integration.sh in WSL/Docker with actual scheduler and CDC."
+}

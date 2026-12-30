@@ -20,3 +20,12 @@ the exact-state milestone gate passed: 148 active source and target rows, 12
 delete markers, 285 accepted receipts, 12 tombstones, one poison record, and an
 unchanged fingerprint across replay and backfill. This was run by the project
 owner; cleanup output was not supplied.
+
+## v0.2 M2 — native PostgreSQL and Airflow task execution
+
+[Native acceptance marker](../reports/m2-native-acceptance.json): the five real
+Airflow 2.10.5 DAG.test() runs against two disposable PostgreSQL 16.2 instances
+produced the expected successful/failed/failed/successful/successful sequence.
+The test seeded equivalent synthetic source/replica rows directly via SQL,
+not through a broker; Compose, CDC and actual scheduler execution await
+`scripts/m2_integration.sh` in WSL.

@@ -7,12 +7,13 @@ from psycopg.types.json import Jsonb
 
 from banking.config import dsn
 from banking.logging import log
+from banking.operations import enqueue_requests, plan_requests
 from banking.sink import UPSERT
 
 COLUMNS = "transaction_id, account_id, amount_minor, currency, status, created_at, updated_at, version"
 
 
-def reconcile(backfill: bool = False) -> dict[str, int]:
+def reconcile(backfill: bool = False, *, enqueue: bool = False) -> dict[str, int]:
     with psycopg.connect(dsn("target"), row_factory=dict_row) as target:
         target.execute("SELECT pg_advisory_xact_lock(82141)")
         with psycopg.connect(dsn("source"), row_factory=dict_row) as source:
@@ -44,10 +45,18 @@ def reconcile(backfill: bool = False) -> dict[str, int]:
             "target_count": len(target_rows),
             "exception_count": len(exceptions),
         }
-        target.execute("""
+        run_id = target.execute("""
             INSERT INTO ingest.reconciliation_runs (source_count, target_count, exception_count)
             VALUES (%(source_count)s, %(target_count)s, %(exception_count)s)
-        """, result)
+            RETURNING run_id
+        """, result).fetchone()["run_id"]
+        # Audit, current mismatch view, and durable requests commit together.
+        # Legacy CLI and M1 verification stay queue-free unless explicitly enabled.
+        if enqueue:
+            requests = plan_requests(source_rows, target_rows)
+            result["run_id"] = run_id
+            result["requests_observed"] = len(requests)
+            result["requests_enqueued"] = enqueue_requests(target, run_id, requests)
     log("reconciliation_complete", backfill=backfill, **result)
     return result
 
@@ -60,8 +69,9 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--backfill", action="store_true")
     parser.add_argument("--strict", action="store_true")
+    parser.add_argument("--enqueue", action="store_true", help="Persist investigation requests (requires migration 002)")
     args = parser.parse_args()
-    result = reconcile(args.backfill)
+    result = reconcile(args.backfill, enqueue=args.enqueue)
     if args.strict and result["exception_count"]:
         raise SystemExit(1)
 
