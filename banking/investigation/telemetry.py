@@ -19,7 +19,7 @@ OUTCOMES = ("FAILED_PAYMENT_CONFIRMED", "REPLICA_MISMATCH_PERSISTS", "REPLICA_MA
 
 
 def route_label(path):
-    if path in ("/health", "/cases", "/metrics", "/openapi.json"):
+    if path in ("/live", "/health", "/cases", "/metrics", "/openapi.json"):
         return path
     if path.startswith("/cases/") and path.count("/") == 2:
         return "/cases/{case_id}"

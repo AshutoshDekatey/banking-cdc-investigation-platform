@@ -1,0 +1,53 @@
+# Isolated, synthetic single-node Kubernetes demo; script substitutes RUN_TAG.
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: consumer
+spec:
+  replicas: 1
+  revisionHistoryLimit: 5
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: consumer
+  template:
+    metadata:
+      labels:
+        app: consumer
+    spec:
+      containers:
+      - name: consumer
+        image: banking-m5-core:RUN_TAG
+        imagePullPolicy: IfNotPresent
+        args:
+        - python
+        - -m
+        - banking.consumer
+        ports:
+        - name: service
+          containerPort: 9100
+        env:
+        - name: SOURCE_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: banking-db
+              key: SOURCE_PASSWORD
+        - name: TARGET_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: banking-db
+              key: TARGET_PASSWORD
+        readinessProbe:
+          exec:
+            command:
+            - python
+            - -c
+            - from urllib.request import urlopen; assert b'banking_cdc_ready 1.0'
+              in urlopen('http://localhost:9100/metrics',timeout=2).read()
+          periodSeconds: 3
+          timeoutSeconds: 3
+          failureThreshold: 20
+      automountServiceAccountToken: false
+      enableServiceLinks: false

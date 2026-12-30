@@ -33,6 +33,14 @@
   and dashboard datasource query checks. Native verification passed (52 tests,
   one recovered request, 60 spans, ten cases); owner Compose gate passed (64 CDC records, three live scrape targets, 14 dashboard panels, successful datasource query, one recovered request).
 
+
+- M5 adds local Kubernetes manifests, PVCs, isolated kind deployment, a
+  three-replica versioned case API, startup/liveness/readiness probes, actual
+  Pod/EndpointSlice checks, continuous case reads, a blocked readiness
+  deployment and rollback; full final CDC-to-case gate and optional manual CI.
+  Native regression and actual HTTP probe integration passed (57 tests, 48
+  continuous reads, zero errors); owner Kubernetes acceptance pending.
+
 ## 0.1.0
 
 - Added the FastAPI transaction service, PostgreSQL schemas, Debezium registration, and three-partition Redpanda CDC topic.

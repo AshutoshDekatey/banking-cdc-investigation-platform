@@ -1,0 +1,183 @@
+# Isolated, synthetic single-node Kubernetes demo; script substitutes RUN_TAG.
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: source-data
+spec:
+  accessModes:
+  - ReadWriteOnce
+  resources:
+    requests:
+      storage: 1Gi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: source
+spec:
+  type: ClusterIP
+  selector:
+    app: source
+  ports:
+  - name: service
+    port: 5432
+    targetPort: 5432
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: source
+spec:
+  replicas: 1
+  revisionHistoryLimit: 5
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: source
+  template:
+    metadata:
+      labels:
+        app: source
+    spec:
+      containers:
+      - name: source
+        image: postgres:16.9
+        imagePullPolicy: IfNotPresent
+        args:
+        - postgres
+        - -c
+        - wal_level=logical
+        ports:
+        - name: service
+          containerPort: 5432
+        env:
+        - name: POSTGRES_DB
+          value: source
+        - name: POSTGRES_USER
+          value: bank
+        - name: PGDATA
+          value: /var/lib/postgresql/data/pgdata
+        - name: POSTGRES_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: banking-db
+              key: SOURCE_PASSWORD
+        volumeMounts:
+        - name: source-data
+          mountPath: /var/lib/postgresql/data
+        - name: source-schema
+          mountPath: /docker-entrypoint-initdb.d
+          readOnly: true
+        readinessProbe:
+          exec:
+            command:
+            - pg_isready
+            - -h
+            - 127.0.0.1
+            - -U
+            - bank
+            - -d
+            - source
+          periodSeconds: 3
+          timeoutSeconds: 3
+          failureThreshold: 10
+      automountServiceAccountToken: false
+      enableServiceLinks: false
+      volumes:
+      - name: source-data
+        persistentVolumeClaim:
+          claimName: source-data
+      - name: source-schema
+        configMap:
+          name: source-schema
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: target-data
+spec:
+  accessModes:
+  - ReadWriteOnce
+  resources:
+    requests:
+      storage: 1Gi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: target
+spec:
+  type: ClusterIP
+  selector:
+    app: target
+  ports:
+  - name: service
+    port: 5432
+    targetPort: 5432
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: target
+spec:
+  replicas: 1
+  revisionHistoryLimit: 5
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: target
+  template:
+    metadata:
+      labels:
+        app: target
+    spec:
+      containers:
+      - name: target
+        image: postgres:16.9
+        imagePullPolicy: IfNotPresent
+        ports:
+        - name: service
+          containerPort: 5432
+        env:
+        - name: POSTGRES_DB
+          value: target
+        - name: POSTGRES_USER
+          value: bank
+        - name: PGDATA
+          value: /var/lib/postgresql/data/pgdata
+        - name: POSTGRES_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: banking-db
+              key: TARGET_PASSWORD
+        volumeMounts:
+        - name: target-data
+          mountPath: /var/lib/postgresql/data
+        - name: target-schema
+          mountPath: /docker-entrypoint-initdb.d
+          readOnly: true
+        readinessProbe:
+          exec:
+            command:
+            - pg_isready
+            - -h
+            - 127.0.0.1
+            - -U
+            - bank
+            - -d
+            - target
+          periodSeconds: 3
+          timeoutSeconds: 3
+          failureThreshold: 10
+      automountServiceAccountToken: false
+      enableServiceLinks: false
+      volumes:
+      - name: target-data
+        persistentVolumeClaim:
+          claimName: target-data
+      - name: target-schema
+        configMap:
+          name: target-schema

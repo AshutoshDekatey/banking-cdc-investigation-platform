@@ -57,8 +57,16 @@ KEEP_STACK=1 bash scripts/m4_integration.sh
 ```
 
 See [M4 implementation and runbook](docs/M4.md). The owner Compose monitoring
-gate passed, including Grafana. M5 Kubernetes deployment follows. There are no paid LLM calls
-by default.
+gate passed, including Grafana. M5 adds the isolated local Kubernetes deployment:
+
+```bash
+bash scripts/m5_integration.sh
+```
+
+See [M5 implementation and runbook](docs/M5.md). It deploys the actual CDC and
+investigation path in kind and verifies three API replicas, routing, pod
+replacement, rolling release, unready-pod exclusion and rollback. The owner
+Kubernetes gate is pending. There are no paid LLM calls by default.
 
 ## Run locally
 

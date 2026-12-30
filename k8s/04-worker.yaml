@@ -1,0 +1,78 @@
+# Isolated, synthetic single-node Kubernetes demo; script substitutes RUN_TAG.
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: agent-worker
+spec:
+  replicas: 1
+  revisionHistoryLimit: 5
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: agent-worker
+  template:
+    metadata:
+      labels:
+        app: agent-worker
+    spec:
+      containers:
+      - name: agent-worker
+        image: banking-m5-investigation:RUN_TAG-r1
+        imagePullPolicy: IfNotPresent
+        args:
+        - python
+        - -m
+        - banking.investigation.worker
+        - watch
+        ports:
+        - name: service
+          containerPort: 9200
+        env:
+        - name: SOURCE_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: banking-db
+              key: SOURCE_PASSWORD
+        - name: TARGET_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: banking-db
+              key: TARGET_PASSWORD
+        - name: M3_QDRANT_URL
+          value: http://qdrant:6333
+        - name: M3_EMBEDDER
+          value: learned
+        - name: M3_MODEL_CACHE
+          value: /model-cache
+        - name: HF_HUB_DISABLE_TELEMETRY
+          value: '1'
+        - name: LANGSMITH_TRACING
+          value: 'false'
+        - name: LANGCHAIN_TRACING_V2
+          value: 'false'
+        - name: M3_MODEL_LOCAL_ONLY
+          value: '1'
+        volumeMounts:
+        - name: model-cache
+          mountPath: /model-cache
+        readinessProbe:
+          exec:
+            command:
+            - python
+            - -c
+            - from urllib.request import urlopen; assert b'banking_investigation_worker_ready
+              1.0' in urlopen('http://localhost:9200/metrics',timeout=2).read()
+          periodSeconds: 3
+          timeoutSeconds: 3
+          failureThreshold: 40
+      automountServiceAccountToken: false
+      enableServiceLinks: false
+      volumes:
+      - name: model-cache
+        persistentVolumeClaim:
+          claimName: model-cache
+      securityContext:
+        fsGroup: 10001
+        fsGroupChangePolicy: OnRootMismatch

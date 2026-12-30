@@ -1,0 +1,32 @@
+name: M5 Kubernetes acceptance
+# Manual, resource-intensive test; the ordinary push CI remains unchanged.
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  kubernetes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: azure/setup-kubectl@v4
+        with:
+          version: v1.32.2
+      - name: Install pinned kind
+        run: |
+          curl --fail --silent --show-error --location https://github.com/kubernetes-sigs/kind/releases/download/v0.27.0/kind-linux-amd64 -o /tmp/kind
+          sudo install -m 0755 /tmp/kind /usr/local/bin/kind
+          kind version
+      - name: Run isolated Kubernetes integration
+        shell: bash
+        run: |
+          set -o pipefail
+          bash scripts/m5_integration.sh 2>&1 | tee m5-ci.log
+      - name: Preserve test output
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: m5-acceptance-log
+          path: m5-ci.log
+          if-no-files-found: ignore

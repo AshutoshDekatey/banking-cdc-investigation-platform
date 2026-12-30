@@ -1,0 +1,104 @@
+{
+  "date": "2026-12-30",
+  "native_acceptance": {
+    "bad_path": {
+      "liveness": 200,
+      "pod": "m5-r2-native-0",
+      "readiness_path": 404,
+      "release": "m5-r2"
+    },
+    "core": {
+      "case_count": 10,
+      "checks": {
+        "adversarial_policy_excluded": true,
+        "citations_verified": true,
+        "duplicate_cases": 0,
+        "failed_payment_cases": 9,
+        "historical_evidence_unchanged": true,
+        "payments_and_cdc_unchanged": true,
+        "read_only_api_verified": true,
+        "repaired_replica_cases": 1,
+        "repeated_trigger_unchanged": true,
+        "review_required": 10
+      },
+      "live_llm_calls": 0,
+      "retrieval": {
+        "cases": 8,
+        "hits_at_4": 8,
+        "mode": "fastembed-0.7.3:sentence-transformers/all-MiniLM-L6-v2",
+        "mrr_at_4": 0.7917
+      },
+      "state_fingerprint": "7efa1e7d74faa28be4a178a8d248e6c30cbac3b2dd36fc5c9f802f83e22d70c9",
+      "status": "PASS"
+    },
+    "initial": {
+      "case_fingerprint": "a862d402618d26145fa80a06353edee9596727c0beaa21631be49042398ddb3e",
+      "per_pod": {
+        "m5-r1-native-0": 1,
+        "m5-r1-native-1": 1,
+        "m5-r1-native-2": 1
+      },
+      "pods": [
+        "m5-r1-native-0",
+        "m5-r1-native-1",
+        "m5-r1-native-2"
+      ],
+      "release": "m5-r1",
+      "samples": 3
+    },
+    "restored": {
+      "case_fingerprint": "a862d402618d26145fa80a06353edee9596727c0beaa21631be49042398ddb3e",
+      "per_pod": {
+        "m5-r1-native-0": 21,
+        "m5-r1-native-1": 21,
+        "m5-r1-native-2": 1
+      },
+      "pods": [
+        "m5-r1-native-0",
+        "m5-r1-native-1",
+        "m5-r1-native-2"
+      ],
+      "release": "m5-r1",
+      "samples": 43
+    },
+    "same_snapshot": true,
+    "status": "PASS_NATIVE",
+    "traffic": {
+      "case_fingerprint": "a862d402618d26145fa80a06353edee9596727c0beaa21631be49042398ddb3e",
+      "duration_seconds": 12.64,
+      "error_examples": [],
+      "errors": 0,
+      "samples": 48,
+      "success_by_pod": {
+        "m5-r1-native-0": 4,
+        "m5-r1-native-1": 5,
+        "m5-r1-native-2": 24,
+        "m5-r2-native-0": 3,
+        "m5-r2-native-1": 10,
+        "m5-r2-native-2": 2
+      },
+      "success_by_release": {
+        "m5-r1": 33,
+        "m5-r2": 15
+      }
+    },
+    "updated": {
+      "case_fingerprint": "a862d402618d26145fa80a06353edee9596727c0beaa21631be49042398ddb3e",
+      "per_pod": {
+        "m5-r2-native-0": 9,
+        "m5-r2-native-1": 1,
+        "m5-r2-native-2": 9
+      },
+      "pods": [
+        "m5-r2-native-0",
+        "m5-r2-native-1",
+        "m5-r2-native-2"
+      ],
+      "release": "m5-r2",
+      "samples": 19
+    }
+  },
+  "postgresql": "16.2",
+  "tests_passed": 57,
+  "verification_scope": "Two disposable PostgreSQL instances, synthetic source/replica SQL seeding, real pretrained MiniLM embeddings and embedded Qdrant, real reconciliation, ten cases, six Uvicorn API processes with release/instance headers, native round-robin HTTP proxy and continuous reads across upstream-set changes. Not Kubernetes: process grouping, local proxy and release switching do not establish actual Pod, Service, EndpointSlice, Deployment or kind behavior. Static validator fixtures and manifest contract checks are covered by pytest. Owner full Kubernetes gate pending."
+}

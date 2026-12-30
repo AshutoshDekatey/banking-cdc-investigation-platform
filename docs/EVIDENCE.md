@@ -58,3 +58,7 @@ and optional live LLM verification are still pending for M3.
 ## v0.2 M4 — owner-reported Compose, live monitoring and recovery (2026-12-30)
 
 [Owner terminal marker](../reports/m4-user-acceptance.json): PASS, 64 CDC records, three live Prometheus targets (CDC, worker and case API), zero pending/processing/error requests, ten human-review cases, one recovered lease and 60 timed graph nodes. Grafana returned its 14-panel provisioned dashboard and proxied a live query yielding ten cases; the owner visually checked Grafana and reported executing scoped cleanup. No live LLM call was made in M4.
+
+## v0.2 M5 — native API/release-probe integration and manifest contract
+
+[Native result](../reports/m5-native-acceptance.json): 57 regression tests with disposable PostgreSQL 16.2, actual learned retrieval, ten durable cases and real read-only HTTP. Six Uvicorn processes exposed distinct release/instance identities; a native round-robin HTTP proxy switched upstream sets r1 → r2 → r1. Continuous reads: 48 successes, zero errors, identical case fingerprint, unchanged exact financial/queue/case snapshot. Direct process liveness returned 200 and the deliberate bad readiness path returned 404. This is not actual Kubernetes: SQL seeding substitutes for native CDC, and no kind/Deployment/Service/EndpointSlice controller was run in the authoring environment. The full isolated kind test is for the owner to execute.

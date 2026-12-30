@@ -1,4 +1,5 @@
 """Read-only local synthetic case API; no case approval or payment mutation."""
+import os
 from uuid import UUID
 from time import perf_counter
 
@@ -21,6 +22,10 @@ async def measure(request: Request, call_next):
     try:
         response=await call_next(request)
         status=response.status_code
+        if os.getenv("BANKING_RELEASE"):
+            response.headers["X-Banking-Release"]=os.environ["BANKING_RELEASE"]
+        if os.getenv("POD_NAME"):
+            response.headers["X-Banking-Instance"]=os.environ["POD_NAME"]
         return response
     finally:
         API_REQUESTS.labels(route,str(status)).inc()
@@ -35,11 +40,20 @@ def metrics():
         raise HTTPException(503,"Operational metrics database unavailable") from exc
 
 
+@app.get("/live")
+def live():
+    # Liveness checks the HTTP process, not a dependent database.
+    return {"status":"alive"}
+
+
 @app.get("/health")
 def health():
-    with psycopg.connect(dsn("target")) as conn:
-        conn.execute("SET TRANSACTION READ ONLY")
-        conn.execute("SELECT 1 FROM ops.investigation_cases LIMIT 1")
+    try:
+        with psycopg.connect(dsn("target")) as conn:
+            conn.execute("SET TRANSACTION READ ONLY")
+            conn.execute("SELECT 1 FROM ops.investigation_cases LIMIT 1")
+    except psycopg.Error as exc:
+        raise HTTPException(503,"Case database unavailable") from exc
     return {"status":"ok"}
 
 

@@ -1,0 +1,106 @@
+# Isolated, synthetic single-node Kubernetes demo; script substitutes RUN_TAG.
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: case-api
+spec:
+  type: ClusterIP
+  selector:
+    app: case-api
+  ports:
+  - name: service
+    port: 8001
+    targetPort: 8001
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: case-api
+spec:
+  replicas: 3
+  revisionHistoryLimit: 5
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: 0
+      maxSurge: 1
+  selector:
+    matchLabels:
+      app: case-api
+  template:
+    metadata:
+      labels:
+        app: case-api
+    spec:
+      containers:
+      - name: case-api
+        image: banking-m5-investigation:RUN_TAG-r1
+        imagePullPolicy: IfNotPresent
+        args:
+        - uvicorn
+        - banking.investigation.api:app
+        - --host
+        - 0.0.0.0
+        - --port
+        - '8001'
+        - --no-access-log
+        ports:
+        - name: http
+          containerPort: 8001
+        env:
+        - name: TARGET_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: banking-db
+              key: TARGET_PASSWORD
+        - name: POD_NAME
+          valueFrom:
+            fieldRef:
+              fieldPath: metadata.name
+        readinessProbe:
+          httpGet:
+            path: /health
+            port: 8001
+          periodSeconds: 2
+          timeoutSeconds: 3
+          failureThreshold: 2
+        startupProbe:
+          httpGet:
+            path: /live
+            port: 8001
+          periodSeconds: 2
+          timeoutSeconds: 2
+          failureThreshold: 60
+        livenessProbe:
+          httpGet:
+            path: /live
+            port: 8001
+          periodSeconds: 5
+          timeoutSeconds: 2
+          failureThreshold: 3
+        resources:
+          requests:
+            cpu: 50m
+            memory: 64Mi
+          limits:
+            memory: 256Mi
+        lifecycle:
+          preStop:
+            exec:
+              command:
+              - python
+              - -c
+              - import time; time.sleep(5)
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          runAsNonRoot: true
+          runAsUser: 10001
+      automountServiceAccountToken: false
+      enableServiceLinks: false
+      terminationGracePeriodSeconds: 30
+  minReadySeconds: 5
+  progressDeadlineSeconds: 600
