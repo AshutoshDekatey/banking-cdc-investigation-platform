@@ -1,0 +1,170 @@
+{
+  "cleanup": "Owner supplied terminal log shows test stack containers and volumes removed.",
+  "date": "2026-12-30",
+  "environment": "WSL Docker Compose",
+  "first_core_run": {
+    "case_count": 10,
+    "checks": {
+      "adversarial_policy_excluded": true,
+      "citations_verified": true,
+      "duplicate_cases": 0,
+      "failed_payment_cases": 9,
+      "historical_evidence_unchanged": true,
+      "payments_and_cdc_unchanged": true,
+      "read_only_api_verified": true,
+      "repaired_replica_cases": 1,
+      "repeated_trigger_unchanged": true,
+      "review_required": 10
+    },
+    "live_llm_calls": 0,
+    "retrieval": {
+      "cases": 8,
+      "hits_at_4": 8,
+      "mode": "fastembed-0.7.3:sentence-transformers/all-MiniLM-L6-v2",
+      "mrr_at_4": 0.7917
+    },
+    "state_fingerprint": "13cd13f8f03b2a15131762634e284d422e5b1f70295fb9a6f3bdb6f014bcb82f",
+    "status": "PASS"
+  },
+  "live_summary_note": "Free-form advisory is unverified; structured outcome and citations verified; no case modification.",
+  "reported_by": "project owner",
+  "separate_live_run": {
+    "M3_ACCEPTANCE": {
+      "case_count": 10,
+      "checks": {
+        "adversarial_policy_excluded": true,
+        "citations_verified": true,
+        "duplicate_cases": 0,
+        "failed_payment_cases": 9,
+        "historical_evidence_unchanged": true,
+        "payments_and_cdc_unchanged": true,
+        "read_only_api_verified": true,
+        "repaired_replica_cases": 1,
+        "repeated_trigger_unchanged": true,
+        "review_required": 10
+      },
+      "live_llm_calls": 0,
+      "retrieval": {
+        "cases": 8,
+        "hits_at_4": 8,
+        "mode": "fastembed-0.7.3:sentence-transformers/all-MiniLM-L6-v2",
+        "mrr_at_4": 0.7917
+      },
+      "state_fingerprint": "c34b438b7b42939d1647d7c1ed67c3e78ebd415e1903fb279113022e88f2db16",
+      "status": "PASS"
+    },
+    "M3_LIVE_ACCEPTANCE": {
+      "advisory_summary_unverified": "The recommended course of action for a confirmed failed payment is to escalate the issue to a payment operations analyst. It is critical to preserve the payment identifier along with current evidence. An independent verification of ledger and settlement details is necessary to ensure that the transaction records are accurate. Failure to do so could result in unresolved discrepancies affecting customer balances or merchant settlements. Policies dictate that no retries, reversals, refunds, or promises of settlements should take place until an analyst has conducted a thorough review.",
+      "case_id": "ae8e8566-ab8e-518a-8631-a149211fd27c",
+      "case_modified": false,
+      "live_calls": 1,
+      "model": "gpt-4o-mini",
+      "status": "PASS",
+      "structured_outcome_and_citations_verified": true,
+      "usage": {
+        "completion_tokens": 181,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 350,
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0
+        },
+        "total_tokens": 531
+      }
+    },
+    "M3_RETRIEVAL": {
+      "adversarial_excluded": true,
+      "cases": 8,
+      "details": [
+        {
+          "expected_topic": "failed_payment",
+          "rank": 1,
+          "retrieved": [
+            "OPS-FAIL-01:v2:0",
+            "OPS-REPLICA-02:v1:0",
+            "OPS-RESTORE-02:v1:0",
+            "OPS-REPLICA-01:v1:0"
+          ]
+        },
+        {
+          "expected_topic": "replica_mismatch",
+          "rank": 1,
+          "retrieved": [
+            "OPS-REPLICA-01:v1:0",
+            "OPS-FAIL-01:v2:0",
+            "OPS-RESTORE-02:v1:0",
+            "OPS-FAIL-02:v1:0"
+          ]
+        },
+        {
+          "expected_topic": "replica_mismatch",
+          "rank": 2,
+          "retrieved": [
+            "OPS-RESTORE-01:v1:0",
+            "OPS-REPLICA-01:v1:0",
+            "OPS-REPLICA-02:v1:0",
+            "OPS-FAIL-01:v2:0"
+          ]
+        },
+        {
+          "expected_topic": "replica_restored",
+          "rank": 1,
+          "retrieved": [
+            "OPS-RESTORE-01:v1:0",
+            "OPS-RESTORE-02:v1:0",
+            "OPS-REPLICA-01:v1:0",
+            "OPS-CHANGE-01:v1:0"
+          ]
+        },
+        {
+          "expected_topic": "replica_restored",
+          "rank": 2,
+          "retrieved": [
+            "OPS-REPLICA-02:v1:0",
+            "OPS-RESTORE-02:v1:0",
+            "OPS-CHANGE-01:v1:0",
+            "OPS-RESTORE-01:v1:0"
+          ]
+        },
+        {
+          "expected_topic": "evidence_changed",
+          "rank": 3,
+          "retrieved": [
+            "OPS-FAIL-01:v2:0",
+            "OPS-RESTORE-02:v1:0",
+            "OPS-CHANGE-01:v1:0",
+            "OPS-REPLICA-01:v1:0"
+          ]
+        },
+        {
+          "expected_topic": "missing_evidence",
+          "rank": 1,
+          "retrieved": [
+            "OPS-MISSING-01:v1:0",
+            "OPS-RESTORE-02:v1:0",
+            "OPS-REPLICA-01:v1:0",
+            "OPS-REPLICA-02:v1:0"
+          ]
+        },
+        {
+          "expected_topic": "missing_evidence",
+          "rank": 1,
+          "retrieved": [
+            "OPS-MISSING-01:v1:0",
+            "OPS-FAIL-01:v2:0",
+            "OPS-REPLICA-01:v1:0",
+            "OPS-RESTORE-01:v1:0"
+          ]
+        }
+      ],
+      "hits_at_4": 8,
+      "mrr_at_4": 0.7917,
+      "retrieval_mode": "fastembed-0.7.3:sentence-transformers/all-MiniLM-L6-v2"
+    }
+  }
+}

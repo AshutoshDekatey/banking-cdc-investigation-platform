@@ -46,3 +46,7 @@ hits@4, MRR@4 0.7917), ten durable review cases with exact-state and duplicate
 checks, and actual read-only HTTP API. Source and replica were directly seeded
 with synthetic records (no native broker in this run). Docker/Qdrant-server/CDC
 and optional live LLM verification are still pending for M3.
+
+## v0.2 M3 — owner-reported Compose and live advisory acceptance (2026-12-30)
+
+[Terminal markers](../reports/m3-user-acceptance.json) record two successful core runs: ten durable review cases, zero duplicates, 8/8 retrieval hits@4, MRR@4 0.7917, preserved evidence and financial state, read-only API. A separate optional live gpt-4o-mini call passed structured outcome and citation validation (350 prompt + 181 completion tokens); it did not modify the case. Free-form advisory remains unverified. Owner cleanup log shows disposable containers and volumes removed.

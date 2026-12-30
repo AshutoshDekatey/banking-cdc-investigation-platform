@@ -24,7 +24,7 @@
   read-only FastAPI, an opt-in one-call LLM advisory, and a no-host-port Compose
   acceptance drill.
 - Native PostgreSQL/learned retrieval/API verification: 47 tests, 10 review
-  cases, zero duplicates, 8/8 topic hits@4, MRR@4 0.7917; owner Docker gate pending.
+  cases, zero duplicates, 8/8 topic hits@4, MRR@4 0.7917; owner Docker gate subsequently passed, including the optional one-call live advisory (gpt-4o-mini, 531 tokens).
 
 ## 0.1.0
 
