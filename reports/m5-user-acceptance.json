@@ -1,0 +1,358 @@
+{
+  "M3_RETRIEVAL": {
+    "adversarial_excluded": true,
+    "cases": 8,
+    "details": [
+      {
+        "expected_topic": "failed_payment",
+        "rank": 1,
+        "retrieved": [
+          "OPS-FAIL-01:v2:0",
+          "OPS-REPLICA-02:v1:0",
+          "OPS-RESTORE-02:v1:0",
+          "OPS-REPLICA-01:v1:0"
+        ]
+      },
+      {
+        "expected_topic": "replica_mismatch",
+        "rank": 1,
+        "retrieved": [
+          "OPS-REPLICA-01:v1:0",
+          "OPS-FAIL-01:v2:0",
+          "OPS-RESTORE-02:v1:0",
+          "OPS-FAIL-02:v1:0"
+        ]
+      },
+      {
+        "expected_topic": "replica_mismatch",
+        "rank": 2,
+        "retrieved": [
+          "OPS-RESTORE-01:v1:0",
+          "OPS-REPLICA-01:v1:0",
+          "OPS-REPLICA-02:v1:0",
+          "OPS-FAIL-01:v2:0"
+        ]
+      },
+      {
+        "expected_topic": "replica_restored",
+        "rank": 1,
+        "retrieved": [
+          "OPS-RESTORE-01:v1:0",
+          "OPS-RESTORE-02:v1:0",
+          "OPS-REPLICA-01:v1:0",
+          "OPS-CHANGE-01:v1:0"
+        ]
+      },
+      {
+        "expected_topic": "replica_restored",
+        "rank": 2,
+        "retrieved": [
+          "OPS-REPLICA-02:v1:0",
+          "OPS-RESTORE-02:v1:0",
+          "OPS-CHANGE-01:v1:0",
+          "OPS-RESTORE-01:v1:0"
+        ]
+      },
+      {
+        "expected_topic": "evidence_changed",
+        "rank": 3,
+        "retrieved": [
+          "OPS-FAIL-01:v2:0",
+          "OPS-RESTORE-02:v1:0",
+          "OPS-CHANGE-01:v1:0",
+          "OPS-REPLICA-01:v1:0"
+        ]
+      },
+      {
+        "expected_topic": "missing_evidence",
+        "rank": 1,
+        "retrieved": [
+          "OPS-MISSING-01:v1:0",
+          "OPS-RESTORE-02:v1:0",
+          "OPS-REPLICA-01:v1:0",
+          "OPS-REPLICA-02:v1:0"
+        ]
+      },
+      {
+        "expected_topic": "missing_evidence",
+        "rank": 1,
+        "retrieved": [
+          "OPS-MISSING-01:v1:0",
+          "OPS-FAIL-01:v2:0",
+          "OPS-REPLICA-01:v1:0",
+          "OPS-RESTORE-01:v1:0"
+        ]
+      }
+    ],
+    "hits_at_4": 8,
+    "mrr_at_4": 0.7917,
+    "retrieval_mode": "fastembed-0.7.3:sentence-transformers/all-MiniLM-L6-v2"
+  },
+  "M5_ACCEPTANCE": {
+    "blocked_http": {
+      "liveness": 200,
+      "pod": "case-api-74cc998896-v92ql",
+      "readiness_path": 404,
+      "release": "m5-r2"
+    },
+    "blocked_rollout_timed_out": true,
+    "checks": {
+      "case_and_financial_state_unchanged": true,
+      "pod_replaced": true,
+      "rollback_restored_image": true,
+      "rolling_update": true,
+      "service_routes_to_all_ready_pods": true,
+      "stable_cluster_ip": true,
+      "three_replicas": true,
+      "unready_pod_excluded": true,
+      "zero_probe_errors": true
+    },
+    "core": {
+      "case_count": 10,
+      "checks": {
+        "adversarial_policy_excluded": true,
+        "citations_verified": true,
+        "duplicate_cases": 0,
+        "failed_payment_cases": 9,
+        "historical_evidence_unchanged": true,
+        "payments_and_cdc_unchanged": true,
+        "read_only_api_verified": true,
+        "repaired_replica_cases": 1,
+        "repeated_trigger_unchanged": true,
+        "review_required": 10
+      },
+      "live_llm_calls": 0,
+      "retrieval": {
+        "cases": 8,
+        "hits_at_4": 8,
+        "mode": "fastembed-0.7.3:sentence-transformers/all-MiniLM-L6-v2",
+        "mrr_at_4": 0.7917
+      },
+      "state_fingerprint": "15557779ee27b78ea027c438a21c2d56737c453b9ad4a334a3472c43b7e2dae0",
+      "status": "PASS"
+    },
+    "deleted_uid": "0ef4215e-adc7-4d94-b05f-287ac583d8b5",
+    "live_llm_calls": 0,
+    "phases": {
+      "blocked": {
+        "available_replicas": 3,
+        "blocked_pod": {
+          "ip": "10.244.0.26",
+          "name": "case-api-74cc998896-v92ql",
+          "uid": "855b015d-7345-4e74-9233-3a841b30ce09"
+        },
+        "cluster_ip": "10.96.227.186",
+        "image": "banking-m5-investigation:1798638077-15765-r2",
+        "image_id": "docker.io/library/import-2026-12-30@sha256:4a5435ad712716cd1bc6b501c8f6dd7a5c38d9889ce429624fffaaffb5a7288f",
+        "ready_endpoints": {
+          "case-api-6bc5ff478b-6v4bx": "5144dd18-d1cc-4aea-85ff-e1f7df087cd8",
+          "case-api-6bc5ff478b-gztxc": "21d770b7-4e76-40be-b1fd-82043024dcf1",
+          "case-api-6bc5ff478b-kfplp": "5bc86baa-a301-45c5-abef-5eb2ba49f0cd"
+        },
+        "ready_pods": {
+          "case-api-6bc5ff478b-6v4bx": "5144dd18-d1cc-4aea-85ff-e1f7df087cd8",
+          "case-api-6bc5ff478b-gztxc": "21d770b7-4e76-40be-b1fd-82043024dcf1",
+          "case-api-6bc5ff478b-kfplp": "5bc86baa-a301-45c5-abef-5eb2ba49f0cd"
+        },
+        "revision": "3",
+        "service_uid": "0728c85c-4db2-4a04-a5e0-4cda6f063659"
+      },
+      "initial": {
+        "available_replicas": 3,
+        "cluster_ip": "10.96.227.186",
+        "image": "banking-m5-investigation:1798638077-15765-r1",
+        "image_id": "docker.io/library/import-2026-12-30@sha256:c919ae53ede5839c682a293e055fd300f7ebb69b61117d334ad12b7c8b214eee",
+        "ready_endpoints": {
+          "case-api-bc456b65c-glg6j": "0ef4215e-adc7-4d94-b05f-287ac583d8b5",
+          "case-api-bc456b65c-l75s9": "06f51353-c962-4477-8c18-02100e5d0f2c",
+          "case-api-bc456b65c-xw75v": "7b182a19-dbf8-4f68-8862-6ff3e8c56da6"
+        },
+        "ready_pods": {
+          "case-api-bc456b65c-glg6j": "0ef4215e-adc7-4d94-b05f-287ac583d8b5",
+          "case-api-bc456b65c-l75s9": "06f51353-c962-4477-8c18-02100e5d0f2c",
+          "case-api-bc456b65c-xw75v": "7b182a19-dbf8-4f68-8862-6ff3e8c56da6"
+        },
+        "revision": "1",
+        "service_uid": "0728c85c-4db2-4a04-a5e0-4cda6f063659"
+      },
+      "recovered": {
+        "available_replicas": 3,
+        "cluster_ip": "10.96.227.186",
+        "image": "banking-m5-investigation:1798638077-15765-r1",
+        "image_id": "docker.io/library/import-2026-12-30@sha256:c919ae53ede5839c682a293e055fd300f7ebb69b61117d334ad12b7c8b214eee",
+        "ready_endpoints": {
+          "case-api-bc456b65c-l5swk": "67312dfa-a50d-4683-b1ed-03daa09af317",
+          "case-api-bc456b65c-l75s9": "06f51353-c962-4477-8c18-02100e5d0f2c",
+          "case-api-bc456b65c-xw75v": "7b182a19-dbf8-4f68-8862-6ff3e8c56da6"
+        },
+        "ready_pods": {
+          "case-api-bc456b65c-l5swk": "67312dfa-a50d-4683-b1ed-03daa09af317",
+          "case-api-bc456b65c-l75s9": "06f51353-c962-4477-8c18-02100e5d0f2c",
+          "case-api-bc456b65c-xw75v": "7b182a19-dbf8-4f68-8862-6ff3e8c56da6"
+        },
+        "revision": "1",
+        "service_uid": "0728c85c-4db2-4a04-a5e0-4cda6f063659"
+      },
+      "rolled_back": {
+        "available_replicas": 3,
+        "cluster_ip": "10.96.227.186",
+        "image": "banking-m5-investigation:1798638077-15765-r1",
+        "image_id": "docker.io/library/import-2026-12-30@sha256:c919ae53ede5839c682a293e055fd300f7ebb69b61117d334ad12b7c8b214eee",
+        "ready_endpoints": {
+          "case-api-bc456b65c-5jgtp": "bf674bdb-083a-40a2-a54e-2645a8942fd5",
+          "case-api-bc456b65c-fwjnq": "6a8ec3f4-60de-47b0-8f50-f806eaefa706",
+          "case-api-bc456b65c-q2ndz": "45732ee6-3935-41ba-b308-0add991f47e0"
+        },
+        "ready_pods": {
+          "case-api-bc456b65c-5jgtp": "bf674bdb-083a-40a2-a54e-2645a8942fd5",
+          "case-api-bc456b65c-fwjnq": "6a8ec3f4-60de-47b0-8f50-f806eaefa706",
+          "case-api-bc456b65c-q2ndz": "45732ee6-3935-41ba-b308-0add991f47e0"
+        },
+        "revision": "4",
+        "service_uid": "0728c85c-4db2-4a04-a5e0-4cda6f063659"
+      },
+      "updated": {
+        "available_replicas": 3,
+        "cluster_ip": "10.96.227.186",
+        "image": "banking-m5-investigation:1798638077-15765-r2",
+        "image_id": "docker.io/library/import-2026-12-30@sha256:4a5435ad712716cd1bc6b501c8f6dd7a5c38d9889ce429624fffaaffb5a7288f",
+        "ready_endpoints": {
+          "case-api-6bc5ff478b-6v4bx": "5144dd18-d1cc-4aea-85ff-e1f7df087cd8",
+          "case-api-6bc5ff478b-gztxc": "21d770b7-4e76-40be-b1fd-82043024dcf1",
+          "case-api-6bc5ff478b-kfplp": "5bc86baa-a301-45c5-abef-5eb2ba49f0cd"
+        },
+        "ready_pods": {
+          "case-api-6bc5ff478b-6v4bx": "5144dd18-d1cc-4aea-85ff-e1f7df087cd8",
+          "case-api-6bc5ff478b-gztxc": "21d770b7-4e76-40be-b1fd-82043024dcf1",
+          "case-api-6bc5ff478b-kfplp": "5bc86baa-a301-45c5-abef-5eb2ba49f0cd"
+        },
+        "revision": "2",
+        "service_uid": "0728c85c-4db2-4a04-a5e0-4cda6f063659"
+      }
+    },
+    "probes": {
+      "blocked": {
+        "case_fingerprint": "93dffef375338065093b2e7b7b7eeb960696cc555f78450fc5ee034c388850d3",
+        "per_pod": {
+          "case-api-6bc5ff478b-6v4bx": 3,
+          "case-api-6bc5ff478b-gztxc": 1,
+          "case-api-6bc5ff478b-kfplp": 1
+        },
+        "pods": [
+          "case-api-6bc5ff478b-6v4bx",
+          "case-api-6bc5ff478b-gztxc",
+          "case-api-6bc5ff478b-kfplp"
+        ],
+        "release": "m5-r2",
+        "samples": 5
+      },
+      "initial": {
+        "case_fingerprint": "93dffef375338065093b2e7b7b7eeb960696cc555f78450fc5ee034c388850d3",
+        "per_pod": {
+          "case-api-bc456b65c-glg6j": 1,
+          "case-api-bc456b65c-l75s9": 3,
+          "case-api-bc456b65c-xw75v": 1
+        },
+        "pods": [
+          "case-api-bc456b65c-glg6j",
+          "case-api-bc456b65c-l75s9",
+          "case-api-bc456b65c-xw75v"
+        ],
+        "release": "m5-r1",
+        "samples": 5
+      },
+      "recovered": {
+        "case_fingerprint": "93dffef375338065093b2e7b7b7eeb960696cc555f78450fc5ee034c388850d3",
+        "per_pod": {
+          "case-api-bc456b65c-l5swk": 1,
+          "case-api-bc456b65c-l75s9": 3,
+          "case-api-bc456b65c-xw75v": 1
+        },
+        "pods": [
+          "case-api-bc456b65c-l5swk",
+          "case-api-bc456b65c-l75s9",
+          "case-api-bc456b65c-xw75v"
+        ],
+        "release": "m5-r1",
+        "samples": 5
+      },
+      "rolled_back": {
+        "case_fingerprint": "93dffef375338065093b2e7b7b7eeb960696cc555f78450fc5ee034c388850d3",
+        "per_pod": {
+          "case-api-bc456b65c-5jgtp": 1,
+          "case-api-bc456b65c-fwjnq": 1,
+          "case-api-bc456b65c-q2ndz": 1
+        },
+        "pods": [
+          "case-api-bc456b65c-5jgtp",
+          "case-api-bc456b65c-fwjnq",
+          "case-api-bc456b65c-q2ndz"
+        ],
+        "release": "m5-r1",
+        "samples": 3
+      },
+      "updated": {
+        "case_fingerprint": "93dffef375338065093b2e7b7b7eeb960696cc555f78450fc5ee034c388850d3",
+        "per_pod": {
+          "case-api-6bc5ff478b-6v4bx": 1,
+          "case-api-6bc5ff478b-gztxc": 1,
+          "case-api-6bc5ff478b-kfplp": 1
+        },
+        "pods": [
+          "case-api-6bc5ff478b-6v4bx",
+          "case-api-6bc5ff478b-gztxc",
+          "case-api-6bc5ff478b-kfplp"
+        ],
+        "release": "m5-r2",
+        "samples": 3
+      }
+    },
+    "state_fingerprint": "15557779ee27b78ea027c438a21c2d56737c453b9ad4a334a3472c43b7e2dae0",
+    "status": "PASS",
+    "traffic": {
+      "case_fingerprint": "93dffef375338065093b2e7b7b7eeb960696cc555f78450fc5ee034c388850d3",
+      "duration_seconds": 74.78,
+      "error_examples": [],
+      "errors": 0,
+      "samples": 283,
+      "success_by_pod": {
+        "case-api-6bc5ff478b-6v4bx": 41,
+        "case-api-6bc5ff478b-gztxc": 55,
+        "case-api-6bc5ff478b-kfplp": 69,
+        "case-api-bc456b65c-5jgtp": 22,
+        "case-api-bc456b65c-fwjnq": 7,
+        "case-api-bc456b65c-glg6j": 1,
+        "case-api-bc456b65c-l5swk": 13,
+        "case-api-bc456b65c-l75s9": 31,
+        "case-api-bc456b65c-q2ndz": 5,
+        "case-api-bc456b65c-xw75v": 39
+      },
+      "success_by_release": {
+        "m5-r1": 118,
+        "m5-r2": 165
+      }
+    }
+  },
+  "cleanup": "M5_CLEANUP=PASS (isolated kind cluster deleted)",
+  "cluster": "banking-m5-1798638077-15765",
+  "date": "2026-12-30",
+  "environment": "WSL Docker Desktop, kind (linux/amd64)",
+  "images_ready": 7,
+  "local_image_ready_markers": [
+    "M5_IMAGE_READY=banking-m5-core:1798638077-15765 via=archive",
+    "M5_IMAGE_READY=banking-m5-investigation:1798638077-15765-r1 via=archive",
+    "M5_IMAGE_READY=banking-m5-investigation:1798638077-15765-r2 via=archive"
+  ],
+  "phase_markers": [
+    "initial",
+    "recovered",
+    "updated",
+    "blocked",
+    "rolled_back"
+  ],
+  "reported_by": "project owner",
+  "terminal_summary": "PASS: live Kubernetes CDC and RAG, three replicas, service routing, pod recovery, rolling update, failed readiness exclusion, rollback and unchanged case/financial state",
+  "test_warnings": 2,
+  "tests_passed": 64,
+  "verification_scope": "Owner-supplied terminal output; the recorded observations pass the repository final gate when replayed offline (raw pre/post financial snapshots not supplied; owner gate assertions retained). No Docker/kind runtime independently executed by the authoring environment. Cleanup applies to this isolated successful run."
+}

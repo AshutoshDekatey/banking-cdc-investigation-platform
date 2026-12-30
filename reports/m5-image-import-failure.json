@@ -25,6 +25,11 @@
   ],
   "repair": "Per-image node-platform archive import, CRI tag inspection, registry-node-pull fallback for public images, direct Buildx Docker archive fallback for local images. Buildx single-platform local release builds with provenance and SBOM attestations disabled. No Docker daemon configuration changes.",
   "reported_by": "project owner",
+  "resolution": {
+    "evidence": "m5-user-acceptance.json",
+    "notes": "Subsequent actual kind run passed all seven image loads, full M5 acceptance and cleanup. Prior failed attempts remain historical records.",
+    "status": "RESOLVED_ON_OWNER_RERUN"
+  },
   "status": "FAIL_INFRASTRUCTURE_BEFORE_WORKLOADS",
   "verification_scope": "Shell syntax and seven mocked CLI transport regression tests passed. Actual Docker/kind runtime re-test is pending."
 }

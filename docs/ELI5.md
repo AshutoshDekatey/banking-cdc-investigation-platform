@@ -62,8 +62,8 @@ engine, and the AI worker is not the payment system.
 
 Docker Compose runs the verified milestones M1–M4 on a laptop. M5 contains a
 separate isolated kind/Kubernetes deployment of the core CDC-to-case pipeline
-and a replicated case API; its full live Kubernetes acceptance is currently
-pending. M5 does not redeploy Airflow, dbt or Grafana inside Kubernetes.
+and a replicated case API; its full live Kubernetes acceptance also passed.
+M5 does not redeploy Airflow, dbt or Grafana inside Kubernetes.
 
 ## 3. M1 — Copy changes reliably (Data Engineering)
 
@@ -354,10 +354,7 @@ Grafana panels plus a successful real datasource query. Cleanup was reported.
 
 ## 7. M5 — Deploy and replace API replicas (Platform Engineering)
 
-**Status: implemented, native verification passed; live kind verification
-pending.** The two owner runs stopped at image import, before banking
-Deployments were created. See [failure evidence](../reports/m5-image-import-failure.json)
-and the updated [M5 runbook](M5.md).
+**Status: owner-verified PASS, cleanup PASS.** The first two owner runs stopped at image import, before banking Deployments were created. After the platform-specific image repair, the third run passed every gate. See [failure evidence](../reports/m5-image-import-failure.json), [successful owner acceptance](../reports/m5-user-acceptance.json), and the [M5 runbook](M5.md).
 
 Docker packages a process and its dependencies as an image. A running instance
 is a container. Docker Compose starts several related containers on a local
@@ -394,7 +391,7 @@ flowchart TD
 goes away, the API should stop receiving traffic, not be killed endlessly
 because a dependent service is down.
 
-The intended M5 acceptance proves the following with actual deployment state:
+The completed M5 acceptance verified the following with actual deployment state:
 
 - Three healthy replicas expose the same real case; Service routing reaches all.
 - A deleted Pod gets a new identity and the remaining replicas continue serving.
@@ -409,8 +406,7 @@ The intended M5 acceptance proves the following with actual deployment state:
 
 This is a single-node learning deployment—not a production high-availability
 system. The databases and broker are single-instance and the local PVCs are
-not protected against node loss. The user must run the complete M5 acceptance
-before claiming verified Kubernetes deployment, recovery or rollback.
+not protected against node loss. The owner verified all seven images, 64 tests, three Ready API replicas throughout the deployment phases, pod replacement, distinct image rollout, failed-readiness exclusion and rollback to the original image. The continuous client completed 283 reads in 74.78 seconds with zero errors, the same case fingerprint, ten unique cases, unchanged financial/CDC state, and scoped cleanup. These are measured results for the local test only.
 
 **Code map:** [Kubernetes manifests](../k8s),
 [image transport](../scripts/m5_images.sh),
@@ -437,7 +433,7 @@ before claiming verified Kubernetes deployment, recovery or rollback.
 | FastAPI + Uvicorn | Serving | HTTP endpoints for synthetic source writes and case reads |
 | Prometheus + Grafana | Observability | Collect live metrics and dashboard them |
 | Docker + Compose | Local runtime | Repeatable isolated service environments |
-| Kubernetes / kind | Deployment | Desired replicas, readiness, replacement and rollback (M5 pending) |
+| Kubernetes / kind | Deployment | Desired replicas, readiness, replacement and rollback (M5 verified) |
 | GitHub Actions | CI | Existing regression/integration pipeline; optional manual M5 workflow |
 
 ## 9. How to prove the system works yourself
@@ -453,7 +449,7 @@ stacks running. With `KEEP_STACK=1`, follow the exact printed cleanup command.
 | M2 | `bash scripts/m2_integration.sh` | [Owner PASS](../reports/m2-user-acceptance.json) |
 | M3 | `bash scripts/m3_integration.sh` | [Owner PASS + separate live advisory](../reports/m3-user-acceptance.json) |
 | M4 | `KEEP_STACK=1 bash scripts/m4_integration.sh` | [Owner PASS + Grafana checked](../reports/m4-user-acceptance.json) |
-| M5 | `bash scripts/m5_integration.sh` | [Native evidence](../reports/m5-native-acceptance.json); live gate pending |
+| M5 | `bash scripts/m5_integration.sh` | [Owner PASS + cleanup](../reports/m5-user-acceptance.json) |
 
 M5 should print seven `M5_IMAGE_READY=...` lines and `M5_IMAGES_READY=7`
 before starting the workload. Those markers prove image readiness only.
@@ -470,7 +466,7 @@ Kubernetes milestone complete. The final default cleanup marker is separate.
   an autonomous agent that can execute financial actions.
 - Small retrieval regression results, not a production-wide AI accuracy
   benchmark. No model training is claimed.
-- Verified M1–M4 local Compose operations; actual M5 Kubernetes is pending.
+- Verified M1–M4 local Compose operations and M5 actual local Kubernetes deployment; no production HA or SLA claim.
 - No AWS services were required for this project.
 
 For formal details consult [architecture](ARCHITECTURE.md), [evidence](EVIDENCE.md),

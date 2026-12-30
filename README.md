@@ -25,7 +25,7 @@ flowchart TD
 
 **New to the project?** [Read the complete ELI5 architecture and milestone guide](docs/ELI5.md).
 
-## Flagship development — v0.2
+## Flagship development — v0.2 (all five milestones verified)
 
 This branch expands the verified v0.1 streaming foundation into an intelligent
 operations platform. Read the [milestone plan and M1 acceptance](docs/versions/0.2.0.md).
@@ -68,7 +68,7 @@ bash scripts/m5_integration.sh
 See [M5 implementation and runbook](docs/M5.md). It deploys the actual CDC and
 investigation path in kind and verifies three API replicas, routing, pod
 replacement, rolling release, unready-pod exclusion and rollback. The owner
-Kubernetes gate is pending: the first two runs stopped during Docker-to-kind image import. A targeted [image-loading repair](docs/M5.md#docker-desktop-image-import-troubleshooting) is implemented; rerun the full acceptance after pulling. There are no paid LLM calls by default.
+Kubernetes gate passed after the [image-loading repair](docs/M5.md#docker-desktop-image-import-troubleshooting): 64 regression tests, all seven images, three Ready API replicas, stable ClusterIP, pod replacement, failed-readiness exclusion and successful rollback. The in-cluster client made 283 reads in 74.78 seconds with zero errors and unchanged case/financial state. [M5 acceptance and cleanup](reports/m5-user-acceptance.json). There are no paid LLM calls by default.
 
 ## Run locally
 

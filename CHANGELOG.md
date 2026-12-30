@@ -39,12 +39,12 @@
   Pod/EndpointSlice checks, continuous case reads, a blocked readiness
   deployment and rollback; full final CDC-to-case gate and optional manual CI.
   Native regression and actual HTTP probe integration passed (57 tests, 48
-  continuous reads, zero errors); owner Kubernetes acceptance pending.
+  continuous reads, zero errors); later owner Kubernetes acceptance passed (64 tests and 283 continuous reads without error).
 
 - M5 platform import repair: replace bulk kind load with per-image node-platform
   archives and CRI tag checks; public node-pull and local Buildx archive fallbacks.
   Owner reported missing content digest before workloads were deployed; two
-  failed infrastructure attempts are recorded, with full rerun still pending.
+  failed infrastructure attempts are recorded; the repaired loader and final live Kubernetes acceptance passed, including cleanup.
 - Added a complete ELI5 architecture, engineering concepts, code map and evidence
   guide for the five milestones.
 
