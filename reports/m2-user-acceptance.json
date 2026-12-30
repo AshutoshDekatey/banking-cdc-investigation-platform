@@ -1,0 +1,31 @@
+{
+  "evidence_origin": "Project owner-reported WSL/Docker Compose M2 acceptance, 2026-12-30",
+  "tested_commit": "53b4d904726c5b7492c9f8f6c7b76ac0d7bfa7d6",
+  "M2_ACCEPTANCE": {
+    "audit_run_ids": [
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "checks": {
+      "duplicate_requests": 0,
+      "failed_payment_requests": 9,
+      "investigation_history_preserved": true,
+      "mismatch_detected": true,
+      "mismatch_requests": 1,
+      "repair_restored_exact_state": true,
+      "repeated_trigger_unchanged": true
+    },
+    "missing_transaction_id": "4b98c409-bfcb-5847-a67f-ace9064c3732",
+    "pending_requests": 10,
+    "source_active": 27,
+    "state_fingerprint": "403dbf531813a7df97647e3ed6450e2084bb6397e630eb90b5d47e787f3ff001",
+    "status": "PASS",
+    "target_active": 27,
+    "target_deleted": 3
+  },
+  "terminal_line": "PASS: Airflow scheduler, failed-payment cases, mismatch detection, duplicate-safe queue, exact repair",
+  "notes": "Earlier download interruption left banking-m2-it-3732-consumer-1 bound to 127.0.0.1:9100. Owner subsequently completed M2. credit-risk-control-plane used a different port. Cleanup result not supplied for final run."
+}

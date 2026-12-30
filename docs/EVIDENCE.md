@@ -27,5 +27,12 @@ owner; cleanup output was not supplied.
 Airflow 2.10.5 DAG.test() runs against two disposable PostgreSQL 16.2 instances
 produced the expected successful/failed/failed/successful/successful sequence.
 The test seeded equivalent synthetic source/replica rows directly via SQL,
-not through a broker; Compose, CDC and actual scheduler execution await
-`scripts/m2_integration.sh` in WSL.
+not through a broker; the native run did not exercise Compose, CDC or the actual scheduler.
+
+## v0.2 M2 — owner-reported Compose acceptance (2026-12-30)
+
+[Recorded acceptance](../reports/m2-user-acceptance.json): PASS with 27 active
+source and target rows, three delete markers, nine failed-payment requests,
+one missing-target request and zero duplicate requests. Five real scheduler
+runs produced the expected detection, repeated trigger and exact-state repair.
+The owner reported the result; final cleanup was not supplied.

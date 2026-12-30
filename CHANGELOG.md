@@ -15,6 +15,8 @@
 - Airflow runs now enqueue requests; the legacy CLI remains opt-in. Added a
   scheduler-driven M2 verification with intentional quality failures and
   exact-state/queue checks; native PostgreSQL/Airflow task acceptance passed (41 tests with real PostgreSQL enabled).
+- Owner-reported M2 Compose/scheduler acceptance passed: 27 exact active rows,
+  ten pending requests, zero duplicates, mismatch detected and repaired.
 
 ## 0.1.0
 
