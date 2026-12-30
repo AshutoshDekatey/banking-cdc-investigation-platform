@@ -36,3 +36,13 @@ source and target rows, three delete markers, nine failed-payment requests,
 one missing-target request and zero duplicate requests. Five real scheduler
 runs produced the expected detection, repeated trigger and exact-state repair.
 The owner reported the result; final cleanup was not supplied.
+
+## v0.2 M3 — native learned retrieval and case integration
+
+[Native acceptance and retrieval report](../reports/m3-native-acceptance.json):
+47 tests against disposable PostgreSQL, actual learned 384-dimensional MiniLM
+ONNX embeddings, embedded Qdrant, eight independent retrieval queries (8/8
+hits@4, MRR@4 0.7917), ten durable review cases with exact-state and duplicate
+checks, and actual read-only HTTP API. Source and replica were directly seeded
+with synthetic records (no native broker in this run). Docker/Qdrant-server/CDC
+and optional live LLM verification are still pending for M3.

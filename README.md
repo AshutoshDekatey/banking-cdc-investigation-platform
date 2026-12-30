@@ -1,6 +1,6 @@
 # Real-Time Intelligent Banking Operations Platform
 
-A fictional bank streams committed PostgreSQL transaction changes into analytical PostgreSQL. FastAPI generates source activity, Debezium tails the WAL, Redpanda transports keyed events, and a Python consumer materializes versioned state. dbt exposes SQL analytics. Optional Airflow workflows reconcile the replica and repair missing active rows.
+A fictional bank streams committed PostgreSQL transaction changes into analytical PostgreSQL. FastAPI generates source activity, Debezium tails the WAL, Redpanda transports keyed events, and a Python consumer materializes versioned state. dbt exposes SQL analytics. Optional Airflow workflows reconcile the replica and repair missing active rows. The M3 worker re-reads queued exceptions, retrieves approved policy and creates human-review cases.
 
 ```mermaid
 flowchart TD
@@ -13,6 +13,10 @@ flowchart TD
     AF[Airflow reconciliation] --> SRC
     AF --> PG
     AF --> Q[Durable investigation requests]
+    Q --> AI[LangGraph investigation worker]
+    AI --> RAG[Qdrant + BM25 policy retrieval]
+    AI --> CASE[Durable review cases]
+    CASE --> CASEAPI[Read-only FastAPI]
 ```
 
 ## Flagship development — v0.2
@@ -25,16 +29,24 @@ The full local integration gate is:
 bash scripts/integration.sh
 ```
 
-M1 has passed in the owner's WSL/Compose environment. M2 adds a durable
-request queue and the Airflow orchestration acceptance:
+M1 and M2 have passed in the owner's WSL/Compose environment. The M2 durable
+request queue and Airflow orchestration acceptance:
 
 ```bash
 bash scripts/m2_integration.sh
 ```
 
-See the [M2 runbook and contract](docs/M2.md). The agent, monitoring dashboards
-and Kubernetes integration are planned next;
-the diagram above describes the current streaming foundation, not completed v0.2 AI functionality.
+See the [M2 runbook and contract](docs/M2.md). M3 implements LangGraph,
+read-only tools, pretrained ONNX embeddings, hybrid Qdrant/BM25 retrieval, durable
+case creation and an API. Native integration passed; the owner Docker acceptance
+remains pending:
+
+```bash
+bash scripts/m3_integration.sh
+```
+
+See [M3 implementation and runbook](docs/M3.md). Observability and Kubernetes
+are planned next. There are no paid LLM calls by default.
 
 ## Run locally
 

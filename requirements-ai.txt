@@ -1,0 +1,6 @@
+-r requirements-dev.txt
+langgraph==1.0.5
+qdrant-client==1.14.3
+fastembed==0.7.3
+rank-bm25==0.2.2
+openai==2.15.0

@@ -1,0 +1,10 @@
+# All M3 acceptance calls use the Compose network. Don't occupy host ports.
+services:
+  api:
+    ports: !reset []
+  connect:
+    ports: !reset []
+  consumer:
+    ports: !reset []
+  agent-api:
+    ports: !reset []

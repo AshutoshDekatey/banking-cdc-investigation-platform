@@ -6,6 +6,23 @@ x-app: &app
     SOURCE_PASSWORD: ${SOURCE_PASSWORD:?Copy .env.example to .env}
     TARGET_PASSWORD: ${TARGET_PASSWORD:?Copy .env.example to .env}
 
+x-investigation: &investigation
+  profiles: [investigation]
+  image: ${COMPOSE_PROJECT_NAME:-banking-streaming}-investigation:local
+  build:
+    context: .
+    dockerfile: investigation/Dockerfile
+  environment:
+    <<: *app-env
+    M3_QDRANT_URL: http://qdrant:6333
+    M3_EMBEDDER: ${M3_EMBEDDER:-learned}
+    M3_MODEL_CACHE: /model-cache
+    HF_HUB_DISABLE_TELEMETRY: "1"
+    LANGSMITH_TRACING: "false"
+    LANGCHAIN_TRACING_V2: "false"
+  volumes:
+    - model-cache:/model-cache
+
 services:
   source:
     image: postgres:16.9
@@ -32,6 +49,7 @@ services:
       - target-data:/var/lib/postgresql/data
       - ./sql/001_target.sql:/docker-entrypoint-initdb.d/001_target.sql:ro
       - ./sql/002_operations.sql:/docker-entrypoint-initdb.d/002_operations.sql:ro
+      - ./sql/003_investigations.sql:/docker-entrypoint-initdb.d/003_investigations.sql:ro
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -h localhost -U bank -d target"]
       interval: 3s
@@ -150,7 +168,35 @@ services:
       timeout: 5s
       retries: 20
 
+  qdrant:
+    profiles: [investigation]
+    image: qdrant/qdrant:v1.14.1
+    environment:
+      QDRANT__TELEMETRY_DISABLED: "true"
+    volumes:
+      - qdrant-data:/qdrant/storage
+  agent-worker:
+    <<: *investigation
+    command: ["python", "-m", "banking.investigation.worker", "watch"]
+    depends_on:
+      target: {condition: service_healthy}
+      source: {condition: service_healthy}
+      qdrant: {condition: service_started}
+  agent-api:
+    <<: *investigation
+    command: ["uvicorn", "banking.investigation.api:app", "--host", "0.0.0.0", "--port", "8001"]
+    ports: ["127.0.0.1:8001:8001"]
+    depends_on:
+      target: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://localhost:8001/health', timeout=3)"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
 volumes:
+  qdrant-data:
+  model-cache:
   source-data:
   target-data:
   broker-data:

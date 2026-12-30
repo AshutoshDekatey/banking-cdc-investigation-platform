@@ -6,3 +6,4 @@ analytics/target/
 analytics/logs/
 *.pyc
 analytics/.user.yml
+.cache/

@@ -1,0 +1,123 @@
+{
+  "origin": "Authoring workspace native test, 2026-12-30",
+  "method": "Two disposable PostgreSQL 16.2 instances with direct SQL-seeded 30-payment source/replica workload, actual reconciliation, real MiniLM ONNX model, embedded Qdrant, LangGraph tools, worker process_one, Uvicorn HTTP API. No broker or Docker scheduler in native run.",
+  "python_tests": {
+    "passed": 47,
+    "skipped": 0
+  },
+  "learned_embedding_dimension": 384,
+  "NATIVE_M3_RETRIEVAL": {
+    "adversarial_excluded": true,
+    "cases": 8,
+    "details": [
+      {
+        "expected_topic": "failed_payment",
+        "rank": 1,
+        "retrieved": [
+          "OPS-FAIL-01:v2:0",
+          "OPS-REPLICA-02:v1:0",
+          "OPS-RESTORE-02:v1:0",
+          "OPS-REPLICA-01:v1:0"
+        ]
+      },
+      {
+        "expected_topic": "replica_mismatch",
+        "rank": 1,
+        "retrieved": [
+          "OPS-REPLICA-01:v1:0",
+          "OPS-FAIL-01:v2:0",
+          "OPS-RESTORE-02:v1:0",
+          "OPS-FAIL-02:v1:0"
+        ]
+      },
+      {
+        "expected_topic": "replica_mismatch",
+        "rank": 2,
+        "retrieved": [
+          "OPS-RESTORE-01:v1:0",
+          "OPS-REPLICA-01:v1:0",
+          "OPS-REPLICA-02:v1:0",
+          "OPS-FAIL-01:v2:0"
+        ]
+      },
+      {
+        "expected_topic": "replica_restored",
+        "rank": 1,
+        "retrieved": [
+          "OPS-RESTORE-01:v1:0",
+          "OPS-RESTORE-02:v1:0",
+          "OPS-REPLICA-01:v1:0",
+          "OPS-CHANGE-01:v1:0"
+        ]
+      },
+      {
+        "expected_topic": "replica_restored",
+        "rank": 2,
+        "retrieved": [
+          "OPS-REPLICA-02:v1:0",
+          "OPS-RESTORE-02:v1:0",
+          "OPS-CHANGE-01:v1:0",
+          "OPS-RESTORE-01:v1:0"
+        ]
+      },
+      {
+        "expected_topic": "evidence_changed",
+        "rank": 3,
+        "retrieved": [
+          "OPS-FAIL-01:v2:0",
+          "OPS-RESTORE-02:v1:0",
+          "OPS-CHANGE-01:v1:0",
+          "OPS-REPLICA-01:v1:0"
+        ]
+      },
+      {
+        "expected_topic": "missing_evidence",
+        "rank": 1,
+        "retrieved": [
+          "OPS-MISSING-01:v1:0",
+          "OPS-RESTORE-02:v1:0",
+          "OPS-REPLICA-01:v1:0",
+          "OPS-REPLICA-02:v1:0"
+        ]
+      },
+      {
+        "expected_topic": "missing_evidence",
+        "rank": 1,
+        "retrieved": [
+          "OPS-MISSING-01:v1:0",
+          "OPS-FAIL-01:v2:0",
+          "OPS-REPLICA-01:v1:0",
+          "OPS-RESTORE-01:v1:0"
+        ]
+      }
+    ],
+    "hits_at_4": 8,
+    "mrr_at_4": 0.7917,
+    "retrieval_mode": "fastembed-0.7.3:sentence-transformers/all-MiniLM-L6-v2"
+  },
+  "NATIVE_M3_ACCEPTANCE": {
+    "case_count": 10,
+    "checks": {
+      "adversarial_policy_excluded": true,
+      "citations_verified": true,
+      "duplicate_cases": 0,
+      "failed_payment_cases": 9,
+      "historical_evidence_unchanged": true,
+      "payments_and_cdc_unchanged": true,
+      "read_only_api_verified": true,
+      "repaired_replica_cases": 1,
+      "repeated_trigger_unchanged": true,
+      "review_required": 10
+    },
+    "live_llm_calls": 0,
+    "retrieval": {
+      "cases": 8,
+      "hits_at_4": 8,
+      "mode": "fastembed-0.7.3:sentence-transformers/all-MiniLM-L6-v2",
+      "mrr_at_4": 0.7917
+    },
+    "state_fingerprint": "02708409e85580a7a8c94ce602bda8174cfafce3ea6af07068a1d3ae2ad1f31f",
+    "status": "PASS"
+  },
+  "remaining_gate": "Owner WSL/Docker actual CDC, Qdrant server, continuous worker and API; optional live LLM call separately gated."
+}

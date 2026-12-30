@@ -6,3 +6,5 @@ analytics/target
 analytics/logs
 .codex
 analytics/.user.yml
+.cache/
+.pytest_cache/

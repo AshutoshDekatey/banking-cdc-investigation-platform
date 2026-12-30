@@ -18,6 +18,14 @@
 - Owner-reported M2 Compose/scheduler acceptance passed: 27 exact active rows,
   ten pending requests, zero duplicates, mismatch detected and repaired.
 
+- M3 adds lease-based queue processing and atomic case persistence, LangGraph
+  evidence tools and conditional policy-grounded review reports, MiniLM ONNX
+  embeddings and Qdrant/BM25 hybrid retrieval, policy eligibility filters,
+  read-only FastAPI, an opt-in one-call LLM advisory, and a no-host-port Compose
+  acceptance drill.
+- Native PostgreSQL/learned retrieval/API verification: 47 tests, 10 review
+  cases, zero duplicates, 8/8 topic hits@4, MRR@4 0.7917; owner Docker gate pending.
+
 ## 0.1.0
 
 - Added the FastAPI transaction service, PostgreSQL schemas, Debezium registration, and three-partition Redpanda CDC topic.
