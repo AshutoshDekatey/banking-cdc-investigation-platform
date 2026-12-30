@@ -17,6 +17,7 @@ x-investigation: &investigation
     M3_QDRANT_URL: http://qdrant:6333
     M3_EMBEDDER: ${M3_EMBEDDER:-learned}
     M3_MODEL_CACHE: /model-cache
+    M3_MODEL_LOCAL_ONLY: ${M3_MODEL_LOCAL_ONLY:-0}
     HF_HUB_DISABLE_TELEMETRY: "1"
     LANGSMITH_TRACING: "false"
     LANGCHAIN_TRACING_V2: "false"
@@ -178,6 +179,7 @@ services:
   agent-worker:
     <<: *investigation
     command: ["python", "-m", "banking.investigation.worker", "watch"]
+    restart: on-failure
     depends_on:
       target: {condition: service_healthy}
       source: {condition: service_healthy}
@@ -194,7 +196,35 @@ services:
       timeout: 5s
       retries: 20
 
+  prometheus:
+    profiles: [observability]
+    image: prom/prometheus:v3.2.1
+    command: ["--config.file=/etc/prometheus/prometheus.yml", "--storage.tsdb.path=/prometheus", "--storage.tsdb.retention.time=1d"]
+    volumes:
+      - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus-data:/prometheus
+    ports: ["127.0.0.1:${PROMETHEUS_PORT:-9090}:9090"]
+  grafana:
+    profiles: [observability]
+    image: grafana/grafana:11.6.1
+    environment:
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_PASSWORD:-local_grafana_only}
+      GF_USERS_ALLOW_SIGN_UP: "false"
+      GF_AUTH_ANONYMOUS_ENABLED: "false"
+      GF_ANALYTICS_REPORTING_ENABLED: "false"
+      GF_ANALYTICS_CHECK_FOR_UPDATES: "false"
+    volumes:
+      - grafana-data:/var/lib/grafana
+      - ./monitoring/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./monitoring/grafana/dashboards:/var/lib/grafana/dashboards:ro
+    ports: ["127.0.0.1:${GRAFANA_PORT:-3000}:3000"]
+    depends_on:
+      prometheus: {condition: service_started}
+
 volumes:
+  prometheus-data:
+  grafana-data:
   qdrant-data:
   model-cache:
   source-data:

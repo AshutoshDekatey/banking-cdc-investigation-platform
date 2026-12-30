@@ -27,7 +27,8 @@ class LearnedEncoder:
 
     def __init__(self):
         from fastembed import TextEmbedding
-        self.model = TextEmbedding(MODEL, cache_dir=os.getenv("M3_MODEL_CACHE", ".cache/m3-model"), threads=2)
+        self.model = TextEmbedding(MODEL, cache_dir=os.getenv("M3_MODEL_CACHE", ".cache/m3-model"), threads=2,
+                                   local_files_only=os.getenv("M3_MODEL_LOCAL_ONLY","0")=="1")
 
     def encode(self, texts):
         return [vector.tolist() for vector in self.model.embed(texts, batch_size=16)]

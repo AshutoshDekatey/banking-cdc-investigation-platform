@@ -17,6 +17,10 @@ flowchart TD
     AI --> RAG[Qdrant + BM25 policy retrieval]
     AI --> CASE[Durable review cases]
     CASE --> CASEAPI[Read-only FastAPI]
+    SINK --> PROM[Prometheus]
+    AI --> PROM
+    CASEAPI --> PROM
+    PROM --> GRAF[Grafana]
 ```
 
 ## Flagship development — v0.2
@@ -38,15 +42,23 @@ bash scripts/m2_integration.sh
 
 See the [M2 runbook and contract](docs/M2.md). M3 implements LangGraph,
 read-only tools, pretrained ONNX embeddings, hybrid Qdrant/BM25 retrieval, durable
-case creation and an API. Native integration passed; the owner Docker acceptance
-remains pending:
+case creation and an API. Native and owner Compose acceptance passed; the
+optional live LLM call also passed structured validation:
 
 ```bash
 bash scripts/m3_integration.sh
 ```
 
-See [M3 implementation and runbook](docs/M3.md). Observability and Kubernetes
-are planned next. There are no paid LLM calls by default.
+See [M3 implementation and runbook](docs/M3.md). M4 adds Prometheus, Grafana,
+durable LangGraph stage traces, metrics and a real worker-crash recovery drill:
+
+```bash
+KEEP_STACK=1 bash scripts/m4_integration.sh
+```
+
+See [M4 implementation and runbook](docs/M4.md). The owner Compose monitoring
+gate is pending; M5 Kubernetes deployment follows. There are no paid LLM calls
+by default.
 
 ## Run locally
 

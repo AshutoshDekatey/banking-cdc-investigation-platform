@@ -1,0 +1,50 @@
+{
+  "date": "2026-12-30",
+  "model_cache": "Initial native attempt failed because FastEmbed contacted the model host despite a preloaded cache; explicit local_files_only verified on rerun.",
+  "native_acceptance": {
+    "actual_metrics": {
+      "api_detail_200": 10,
+      "api_detail_404": 1,
+      "durable_queue": 10,
+      "node_duration_observations": 60,
+      "retried_requests": 1,
+      "worker_commits": 10
+    },
+    "core": {
+      "case_count": 10,
+      "checks": {
+        "adversarial_policy_excluded": true,
+        "citations_verified": true,
+        "duplicate_cases": 0,
+        "failed_payment_cases": 9,
+        "historical_evidence_unchanged": true,
+        "payments_and_cdc_unchanged": true,
+        "read_only_api_verified": true,
+        "repaired_replica_cases": 1,
+        "repeated_trigger_unchanged": true,
+        "review_required": 10
+      },
+      "live_llm_calls": 0,
+      "retrieval": {
+        "cases": 8,
+        "hits_at_4": 8,
+        "mode": "fastembed-0.7.3:sentence-transformers/all-MiniLM-L6-v2",
+        "mrr_at_4": 0.7917
+      },
+      "state_fingerprint": "2d0cede07856159890f55839616d568d5c6ec7e0190fb21f64216e46bda2b7e8",
+      "status": "PASS"
+    },
+    "killed_process_exit": -9,
+    "recovery": {
+      "case_count": 10,
+      "recovered_request_key": "a9d591ac8a0ff1e6418b76ce8d88d79bf974a5291559c4b90ec79481e18c4027",
+      "retried_requests": 1,
+      "trace_spans": 60
+    },
+    "status": "PASS_NATIVE"
+  },
+  "notes": "Metrics traced and measured; no paid LLM.",
+  "postgresql": "16.2",
+  "tests_passed": 52,
+  "verification_scope": "Two disposable PostgreSQL instances; direct synthetic SQL seeding rather than broker; actual learned local MiniLM with embedded Qdrant; real worker process killed with SIGKILL, no lease timestamp edits, replacement worker processing loop in native harness; real Uvicorn case API and actual Prometheus client metric exposition. Docker, native Prometheus scrape server and Grafana are not run here and require the owner M4 gate."
+}

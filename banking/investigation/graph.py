@@ -1,5 +1,6 @@
 """Bounded LangGraph workflow: read-only tools, policy RAG, grounded review case."""
 import hashlib
+from time import perf_counter
 from typing import TypedDict
 from uuid import NAMESPACE_URL, UUID, uuid5
 
@@ -10,6 +11,7 @@ from banking.investigation.evidence import lookup
 from banking.investigation.rag import eligible
 from banking.investigation.schemas import Citation, History, LiveEvidence, Report
 from banking.operations import canonical
+from banking.investigation.telemetry import NODE_DURATION
 
 RULES = {
     "FAILED_PAYMENT_CONFIRMED": ("failed_payment", "Refer the recorded failed payment to a payment operations analyst; independently verify ledger and settlement evidence."),
@@ -54,6 +56,7 @@ class State(TypedDict, total=False):
     path: list
     tools: list
     report: dict
+    trace: list
 
 
 class Investigator:
@@ -74,7 +77,7 @@ class Investigator:
         for name, fn in [("intake",self.intake),("read_evidence",self.read),("assess",self.assess),
                          ("retrieve_policy",self.retrieve),("grounded",self.grounded),
                          ("escalate",self.escalate),("report",self.report)]:
-            g.add_node(name,fn)
+            g.add_node(name,self.instrument(name,fn))
         g.add_edge(START,"intake")
         g.add_edge("intake","read_evidence")
         g.add_edge("read_evidence","assess")
@@ -84,6 +87,24 @@ class Investigator:
         g.add_edge("escalate","report")
         g.add_edge("report",END)
         self.graph = g.compile()
+
+    @staticmethod
+    def instrument(name, fn):
+        def invoke(state):
+            started = perf_counter()
+            try:
+                update = fn(state)
+            except Exception:
+                NODE_DURATION.labels(name,"error").observe(perf_counter()-started)
+                raise
+            elapsed = perf_counter()-started
+            NODE_DURATION.labels(name,"ok").observe(elapsed)
+            trace = state.get("trace",[]) + [{"node":name,"duration_ms":round(elapsed*1000,3),"result":"ok"}]
+            update["trace"] = trace
+            if "report" in update:
+                update["report"] = Report.model_validate(update["report"] | {"trace":trace}).model_dump(mode="json")
+            return update
+        return invoke
 
     def intake(self,s):
         raw=s["claimed"]

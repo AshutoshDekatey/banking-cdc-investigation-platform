@@ -1,0 +1,7 @@
+# Reuse M3 no-host-port override. Only Grafana gets an ephemeral local port.
+services:
+  prometheus:
+    ports: !reset []
+  grafana:
+    ports: !override
+      - "127.0.0.1::3000"

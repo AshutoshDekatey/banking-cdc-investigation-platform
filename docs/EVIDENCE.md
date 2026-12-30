@@ -50,3 +50,7 @@ and optional live LLM verification are still pending for M3.
 ## v0.2 M3 — owner-reported Compose and live advisory acceptance (2026-12-30)
 
 [Terminal markers](../reports/m3-user-acceptance.json) record two successful core runs: ten durable review cases, zero duplicates, 8/8 retrieval hits@4, MRR@4 0.7917, preserved evidence and financial state, read-only API. A separate optional live gpt-4o-mini call passed structured outcome and citation validation (350 prompt + 181 completion tokens); it did not modify the case. Free-form advisory remains unverified. Owner cleanup log shows disposable containers and volumes removed.
+
+## v0.2 M4 — native recovery, traces and metric exposition
+
+[Native result](../reports/m4-native-acceptance.json): 52 tests passed against two disposable PostgreSQL 16.2 instances; real MiniLM embeddings and embedded Qdrant. One actual worker subprocess was killed after acquiring a lease. Its lease expired naturally, and the replacement worker processing loop committed ten cases with exactly one retry, no duplicate cases, unchanged state/evidence, and 60 persisted graph spans. Real Uvicorn API exposed measured queue/case gauges and detail response counts; worker metrics were inspected in the native replacement loop. The fixture seeded synthetic rows directly rather than through CDC. The first native attempt encountered model-host lookup with offline mode; the successful rerun explicitly uses the cached model. Real Prometheus scrape and Grafana dashboard/proxy verification require the separate owner Compose gate.

@@ -16,7 +16,9 @@ class LostLease(RuntimeError):
     pass
 
 
-def claim():
+def claim(lease_seconds=LEASE_SECONDS):
+    if not isinstance(lease_seconds, int) or not 1 <= lease_seconds <= 600:
+        raise ValueError("Lease duration must be 1–600 seconds")
     token = uuid4()
     with psycopg.connect(dsn("target"), row_factory=dict_row) as conn:
         # Mark exhausted abandoned leases terminal instead of leaving stuck rows.
@@ -39,7 +41,7 @@ def claim():
                 last_error=NULL
             FROM candidate c WHERE q.request_key=c.request_key
             RETURNING q.*
-        """, (MAX_ATTEMPTS, token, LEASE_SECONDS)).fetchone()
+        """, (MAX_ATTEMPTS, token, lease_seconds)).fetchone()
 
 
 def complete(claimed, raw_report):

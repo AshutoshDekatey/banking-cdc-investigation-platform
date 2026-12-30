@@ -20,7 +20,7 @@ def require(ok,message):
     if not ok: raise AssertionError(message)
 
 
-def snapshot():
+def snapshot(allow_reclaim=False):
     with psycopg.connect(dsn("source"), row_factory=dict_row) as source, psycopg.connect(dsn("target"), row_factory=dict_row) as target:
         for conn in (source,target):
             conn.execute("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ READ ONLY")
@@ -41,7 +41,7 @@ def snapshot():
     for row in cases:
         report=Report.model_validate(row["report"])
         q=by_key[report.request_key]
-        require(q["state"]=="REVIEW_REQUIRED" and q["attempts"]==1 and q["lease_token"] is None,
+        require(q["state"]=="REVIEW_REQUIRED" and q["attempts"] in ((1,2) if allow_reclaim else (1,)) and q["lease_token"] is None,
                 "Case has invalid request transition or retry count")
         require(report.historical==History.model_validate(q["evidence"]) and row["case_id"]==report.case_id,
                 "Case does not preserve original evidence")

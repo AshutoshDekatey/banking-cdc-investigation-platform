@@ -90,6 +90,12 @@ class Citation(Strict):
     effective_to: date
 
 
+class TraceSpan(Strict):
+    node: Literal["intake", "read_evidence", "assess", "retrieve_policy", "grounded", "escalate", "report"]
+    duration_ms: float = Field(ge=0, allow_inf_nan=False)
+    result: Literal["ok"] = "ok"
+
+
 class Report(Strict):
     request_key: str = Field(pattern=r"^[0-9a-f]{64}$")
     case_id: UUID
@@ -108,3 +114,11 @@ class Report(Strict):
     tool_events: list[str]
     graph_path: list[str]
     limitations: list[str]
+    # Existing M3 case JSON need not be rewritten.
+    trace: list[TraceSpan] = Field(default_factory=list)
+
+    @model_validator(mode="after")
+    def trace_matches_path(self):
+        if self.trace and [s.node for s in self.trace] != self.graph_path:
+            raise ValueError("Trace must follow the recorded graph path")
+        return self

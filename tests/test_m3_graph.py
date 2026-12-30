@@ -45,6 +45,8 @@ def test_failed_and_restored(index):
     assert report["outcome"]=="FAILED_PAYMENT_CONFIRMED" and report["human_review"]
     assert report["retrieval_mode"].startswith("test-only") and report["citations"]
     assert report["tool_events"]==["read_evidence:ok","find_policy:ok"]
+    assert [span["node"] for span in report["trace"]]==report["graph_path"]
+    assert all(span["duration_ms"]>=0 and span["result"]=="ok" for span in report["trace"])
     row=payment("settled")
     report=run(index,claimed(row,None,"RECONCILIATION_MISMATCH","MISSING_TARGET"),row,row)
     assert report["outcome"]=="REPLICA_MATCHES_NOW"

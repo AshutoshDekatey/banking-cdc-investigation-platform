@@ -26,6 +26,13 @@
 - Native PostgreSQL/learned retrieval/API verification: 47 tests, 10 review
   cases, zero duplicates, 8/8 topic hits@4, MRR@4 0.7917; owner Docker gate subsequently passed, including the optional one-call live advisory (gpt-4o-mini, 531 tokens).
 
+
+- M4 instruments the case API, worker and graph nodes; exposes durable queue,
+  case and retry gauges; provisions Prometheus/Grafana with fourteen dashboard
+  panels; adds a real process-crash/lease-recovery test with exact-state checks
+  and dashboard datasource query checks. Native verification passed (52 tests,
+  one recovered request, 60 spans, ten cases); owner Compose gate pending.
+
 ## 0.1.0
 
 - Added the FastAPI transaction service, PostgreSQL schemas, Debezium registration, and three-partition Redpanda CDC topic.
