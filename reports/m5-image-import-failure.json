@@ -1,0 +1,30 @@
+{
+  "assessment": "Matches kind's documented containerd image-store/missing-platform digest import failure; exact image was not isolated in the original bulk load.",
+  "attempts": [
+    {
+      "cleanup": "M5_CLEANUP=PASS, isolated cluster deleted",
+      "cluster": "banking-m5-1798636909-8236",
+      "result": "FAIL"
+    },
+    {
+      "cleanup": "KEEP_STACK=1; cluster retained at end of supplied output",
+      "cluster": "banking-m5-1798637349-12028",
+      "result": "FAIL"
+    }
+  ],
+  "banking_workloads_deployed": false,
+  "date": "2026-12-30",
+  "environment": "WSL Docker Desktop, kind",
+  "error": "ctr: content digest sha256:4f3853eef0a12e598a9c92732c9cc82b5aab02d89e475dc10db41cc139c40001: not found",
+  "failure_stage": "kind load docker-image",
+  "import_command": "ctr --namespace=k8s.io images import --all-platforms --digests --snapshotter=overlayfs -",
+  "m5_acceptance_emitted": false,
+  "references": [
+    "https://kind.sigs.k8s.io/docs/user/known-issues/",
+    "https://docs.docker.com/reference/cli/docker/image/save/"
+  ],
+  "repair": "Per-image node-platform archive import, CRI tag inspection, registry-node-pull fallback for public images, direct Buildx Docker archive fallback for local images. Buildx single-platform local release builds with provenance and SBOM attestations disabled. No Docker daemon configuration changes.",
+  "reported_by": "project owner",
+  "status": "FAIL_INFRASTRUCTURE_BEFORE_WORKLOADS",
+  "verification_scope": "Shell syntax and seven mocked CLI transport regression tests passed. Actual Docker/kind runtime re-test is pending."
+}

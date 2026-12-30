@@ -5,6 +5,7 @@ for cli in docker kind kubectl python3; do
     command -v "$cli" >/dev/null || { echo "M5 needs $cli in WSL (Docker Desktop running)." >&2; exit 1; }
 done
 docker info >/dev/null
+docker buildx version >/dev/null || { echo "M5 requires Docker Buildx (included with current Docker Desktop)." >&2; exit 1; }
 export KIND_EXPERIMENTAL_PROVIDER=docker
 tag="$(date +%s)-$$"
 cluster="banking-m5-$tag"
@@ -15,6 +16,8 @@ api_r1="banking-m5-investigation:$tag-r1"
 api_r2="banking-m5-investigation:$tag-r2"
 monitor_pid=""
 created=0
+phase=cluster-setup
+source scripts/m5_images.sh
 k() { kubectl --kubeconfig "$cfg" --context "kind-$cluster" --namespace banking "$@"; }
 tools() { k exec deploy/tools -- "$@"; }
 finish() {
@@ -26,10 +29,14 @@ finish() {
         wait "$monitor_pid" 2>/dev/null || true
     fi
     if ((code != 0 && created == 1)); then
-        echo "M5 failed; scoped Kubernetes diagnostics:" >&2
+        echo "M5 failed at phase=$phase; scoped Kubernetes diagnostics:" >&2
         k get pods,deploy,svc,pvc -o wide >&2 || true
         k get events --sort-by=.lastTimestamp | tail -30 >&2 || true
-        for d in agent-worker consumer connect case-api; do k logs deploy/"$d" --tail=35 >&2 || true; done
+        if [[ "$phase" == workloads ]]; then
+            for d in agent-worker consumer connect case-api; do
+                if k get deploy "$d" >/dev/null 2>&1; then k logs deploy/"$d" --tail=35 >&2 || true; fi
+            done
+        fi
         [[ ! -f "$work/traffic.json" ]] || cat "$work/traffic.json" >&2
     fi
     if [[ "${KEEP_STACK:-0}" == 1 && "$created" == 1 ]]; then
@@ -66,17 +73,45 @@ kind create cluster --name "$cluster" --kubeconfig "$cfg" --wait 180s
 chmod 600 "$cfg"
 k create namespace banking
 k get storageclass
-# Reuse host-cached images from M1–M4; only pull if absent and load into
-# this node's containerd. Local application release tags are unique to this run.
+# Discover the actual platform from the isolated node, not from the WSL host.
+# Build single-platform local images without extra attestation manifests.
+phase=image-import
+node=$(k get nodes -o jsonpath='{.items[0].metadata.name}')
+platform=$(k get node "$node" -o jsonpath='{.status.nodeInfo.operatingSystem}/{.status.nodeInfo.architecture}')
+[[ "$node" == "$cluster-control-plane" && "$platform" =~ ^linux/(amd64|arm64)$ ]]
+echo "M5_NODE_PLATFORM=$platform"
 third_party=(postgres:16.9 redpandadata/redpanda:v24.3.18 quay.io/debezium/connect:3.1.2.Final qdrant/qdrant:v1.14.1)
+# Import separately to isolate the exact failing tag. A platform-filtered
+# archive also avoids transferring a multi-architecture index as a whole.
 for image in "${third_party[@]}"; do
-    docker image inspect "$image" >/dev/null 2>&1 || docker pull "$image"
+    if docker image inspect "$image" >/dev/null 2>&1 ||
+       docker pull --platform "$platform" "$image"; then
+        m5_load_image "$cluster" "$node" "$platform" "$image" "$work/image.tar" registry
+    else
+        # Even if a host pull fails, the isolated node may have registry access.
+        echo "M5_IMAGE_FALLBACK=$image via=node-registry-pull" >&2
+        ref=$(m5_cri_ref "$image")
+        docker exec "$node" crictl pull "$ref"
+        docker exec "$node" crictl inspecti "$ref" >/dev/null
+        echo "M5_IMAGE_READY=$image via=node-registry-pull"
+    fi
 done
-docker build -t "$core_image" .
-docker build -f investigation/Dockerfile --build-arg BANKING_RELEASE=m5-r1 -t "$api_r1" .
-docker build -f investigation/Dockerfile --build-arg BANKING_RELEASE=m5-r2 -t "$api_r2" .
+docker buildx build --load --platform "$platform" --provenance=false --sbom=false -t "$core_image" .
+docker buildx build --load --platform "$platform" --provenance=false --sbom=false -f investigation/Dockerfile --build-arg BANKING_RELEASE=m5-r1 -t "$api_r1" .
+docker buildx build --load --platform "$platform" --provenance=false --sbom=false -f investigation/Dockerfile --build-arg BANKING_RELEASE=m5-r2 -t "$api_r2" .
 [[ "$(docker image inspect --format '{{.Id}}' "$api_r1")" != "$(docker image inspect --format '{{.Id}}' "$api_r2")" ]]
-kind load docker-image --name "$cluster" "${third_party[@]}" "$core_image" "$api_r1" "$api_r2"
+m5_local() {
+    local image=$1
+    shift
+    if ! m5_load_image "$cluster" "$node" "$platform" "$image" "$work/image.tar" local; then
+        m5_load_direct_build "$cluster" "$node" "$platform" "$image" "$work/image.tar" "$@"
+    fi
+}
+m5_local "$core_image"
+m5_local "$api_r1" -f investigation/Dockerfile --build-arg BANKING_RELEASE=m5-r1
+m5_local "$api_r2" -f investigation/Dockerfile --build-arg BANKING_RELEASE=m5-r2
+echo "M5_IMAGES_READY=7"
+phase=workloads
 
 # All database passwords are generated for this temporary synthetic cluster.
 # Do not import or print .env or any real credentials.

@@ -41,6 +41,13 @@
   Native regression and actual HTTP probe integration passed (57 tests, 48
   continuous reads, zero errors); owner Kubernetes acceptance pending.
 
+- M5 platform import repair: replace bulk kind load with per-image node-platform
+  archives and CRI tag checks; public node-pull and local Buildx archive fallbacks.
+  Owner reported missing content digest before workloads were deployed; two
+  failed infrastructure attempts are recorded, with full rerun still pending.
+- Added a complete ELI5 architecture, engineering concepts, code map and evidence
+  guide for the five milestones.
+
 ## 0.1.0
 
 - Added the FastAPI transaction service, PostgreSQL schemas, Debezium registration, and three-partition Redpanda CDC topic.

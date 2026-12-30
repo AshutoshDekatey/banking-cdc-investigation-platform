@@ -23,6 +23,8 @@ flowchart TD
     PROM --> GRAF[Grafana]
 ```
 
+**New to the project?** [Read the complete ELI5 architecture and milestone guide](docs/ELI5.md).
+
 ## Flagship development — v0.2
 
 This branch expands the verified v0.1 streaming foundation into an intelligent
@@ -66,7 +68,7 @@ bash scripts/m5_integration.sh
 See [M5 implementation and runbook](docs/M5.md). It deploys the actual CDC and
 investigation path in kind and verifies three API replicas, routing, pod
 replacement, rolling release, unready-pod exclusion and rollback. The owner
-Kubernetes gate is pending. There are no paid LLM calls by default.
+Kubernetes gate is pending: the first two runs stopped during Docker-to-kind image import. A targeted [image-loading repair](docs/M5.md#docker-desktop-image-import-troubleshooting) is implemented; rerun the full acceptance after pulling. There are no paid LLM calls by default.
 
 ## Run locally
 
