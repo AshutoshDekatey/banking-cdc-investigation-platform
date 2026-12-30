@@ -1,0 +1,27 @@
+{
+  "evidence_origin": "User-provided WSL/Docker Compose integration output, 2026-12-30",
+  "tested_commit": "b8b8e01fca86f0ed8a2c22f04047ad61019e7313",
+  "M1_ACCEPTANCE": {
+    "checks": {
+      "backfill_restored": true,
+      "replay_unchanged": true,
+      "source_matches_target": true
+    },
+    "snapshot": {
+      "fingerprint": "179bce36595ce397fa2249013a3ba603a1f20b68e93ace6e57b2f6e625e28843",
+      "poison_records": 1,
+      "receipt_counts": {
+        "accepted": 285,
+        "quarantined": 1,
+        "tombstone": 12
+      },
+      "source_active": 148,
+      "source_matches_target": true,
+      "target_active": 148,
+      "target_deleted": 12
+    },
+    "status": "PASS"
+  },
+  "terminal_line": "PASS: CDC, restart, outage, broker reconnect, quarantine, dbt, replay, and backfill",
+  "cleanup": "not reported in the supplied output"
+}

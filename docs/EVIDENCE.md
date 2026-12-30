@@ -12,3 +12,11 @@
 ## Docker variant
 
 The authoring environment lacked a Docker engine. The native integration used Apache Kafka. GitHub Actions runs the separate Compose suite with Redpanda. See the pull request checks for its status. The optional Airflow Compose deployment has its own startup instructions in the [runbook](RUNBOOK.md).
+
+## v0.2 M1 — owner-reported Compose acceptance (2026-12-30)
+
+[Recorded terminal output](../reports/m1-user-acceptance.json) establishes that
+the exact-state milestone gate passed: 148 active source and target rows, 12
+delete markers, 285 accepted receipts, 12 tombstones, one poison record, and an
+unchanged fingerprint across replay and backfill. This was run by the project
+owner; cleanup output was not supplied.

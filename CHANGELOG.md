@@ -6,7 +6,8 @@
   AI investigations, observability and local Kubernetes deployment.
 - Strengthen the M1 integration drill with exact-state SHA-256 fingerprints and
   a machine-readable acceptance result; test that altered state or receipts fail.
-- 31 tests passed, one DB test skipped; full Compose acceptance pending.
+- 31 authoring tests passed, one DB test skipped; owner-reported M1 Compose
+  acceptance PASS (148 matched active rows, replay and backfill unchanged).
 
 ## 0.1.0
 
