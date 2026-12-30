@@ -57,7 +57,7 @@ KEEP_STACK=1 bash scripts/m4_integration.sh
 ```
 
 See [M4 implementation and runbook](docs/M4.md). The owner Compose monitoring
-gate is pending; M5 Kubernetes deployment follows. There are no paid LLM calls
+gate passed, including Grafana. M5 Kubernetes deployment follows. There are no paid LLM calls
 by default.
 
 ## Run locally

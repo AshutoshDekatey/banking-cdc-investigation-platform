@@ -31,7 +31,7 @@
   case and retry gauges; provisions Prometheus/Grafana with fourteen dashboard
   panels; adds a real process-crash/lease-recovery test with exact-state checks
   and dashboard datasource query checks. Native verification passed (52 tests,
-  one recovered request, 60 spans, ten cases); owner Compose gate pending.
+  one recovered request, 60 spans, ten cases); owner Compose gate passed (64 CDC records, three live scrape targets, 14 dashboard panels, successful datasource query, one recovered request).
 
 ## 0.1.0
 

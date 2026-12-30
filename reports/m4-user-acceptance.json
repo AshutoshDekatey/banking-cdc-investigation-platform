@@ -1,0 +1,68 @@
+{
+  "M4_ACCEPTANCE": {
+    "core_checks": {
+      "adversarial_policy_excluded": true,
+      "citations_verified": true,
+      "duplicate_cases": 0,
+      "failed_payment_cases": 9,
+      "historical_evidence_unchanged": true,
+      "payments_and_cdc_unchanged": true,
+      "read_only_api_verified": true,
+      "repaired_replica_cases": 1,
+      "repeated_trigger_unchanged": true,
+      "review_required": 10
+    },
+    "live_llm_calls": 0,
+    "monitoring": {
+      "grafana": {
+        "datasource_uid": "banking-prometheus",
+        "panels": 14,
+        "proxied_case_count": 10.0,
+        "uid": "banking-operations"
+      },
+      "observed_traffic": {
+        "api_detail_latency_samples": 11.0,
+        "api_detail_missing": 1.0,
+        "api_detail_success": 10.0,
+        "cdc_records": 64.0
+      },
+      "prometheus": {
+        "banking_cdc_ready{job=\"cdc\"}": 1.0,
+        "banking_investigation_cases{job=\"case-api\",outcome=\"FAILED_PAYMENT_CONFIRMED\"}": 9.0,
+        "banking_investigation_cases{job=\"case-api\",outcome=\"REPLICA_MATCHES_NOW\"}": 1.0,
+        "banking_investigation_expired_leases{job=\"case-api\"}": 0.0,
+        "banking_investigation_node_seconds_count{job=\"investigation-worker\",node=\"assess\",result=\"ok\"}": 10.0,
+        "banking_investigation_node_seconds_count{job=\"investigation-worker\",node=\"grounded\",result=\"ok\"}": 10.0,
+        "banking_investigation_node_seconds_count{job=\"investigation-worker\",node=\"intake\",result=\"ok\"}": 10.0,
+        "banking_investigation_node_seconds_count{job=\"investigation-worker\",node=\"read_evidence\",result=\"ok\"}": 10.0,
+        "banking_investigation_node_seconds_count{job=\"investigation-worker\",node=\"report\",result=\"ok\"}": 10.0,
+        "banking_investigation_node_seconds_count{job=\"investigation-worker\",node=\"retrieve_policy\",result=\"ok\"}": 10.0,
+        "banking_investigation_queue{job=\"case-api\",state=\"ERROR\"}": 0.0,
+        "banking_investigation_queue{job=\"case-api\",state=\"PENDING\"}": 0.0,
+        "banking_investigation_queue{job=\"case-api\",state=\"PROCESSING\"}": 0.0,
+        "banking_investigation_queue{job=\"case-api\",state=\"REVIEW_REQUIRED\"}": 10.0,
+        "banking_investigation_retried_requests{job=\"case-api\"}": 1.0,
+        "banking_investigation_worker_ready{job=\"investigation-worker\"}": 1.0,
+        "sum(banking_investigation_node_seconds_count{job=\"investigation-worker\",result=\"ok\"})": 60.0,
+        "sum(banking_investigation_worker_cases_total{job=\"investigation-worker\"})": 10.0,
+        "up{job=\"case-api\"}": 1.0,
+        "up{job=\"cdc\"}": 1.0,
+        "up{job=\"investigation-worker\"}": 1.0
+      }
+    },
+    "recovery": {
+      "case_count": 10,
+      "recovered_request_key": "c6eb4dedb010fe93b3eddd17dbd38db563c4513d8c67a20acf5204c169ab8682",
+      "retried_requests": 1,
+      "trace_spans": 60
+    },
+    "state_fingerprint": "4b107574e67a2fd8b8424dd5e3bff14069e5506bd34bbd722482784b7fef1cfe",
+    "status": "PASS"
+  },
+  "cleanup": "Owner reported executing the scoped cleanup command.",
+  "date": "2026-12-30",
+  "environment": "WSL Docker Compose",
+  "grafana_visual_check": "Owner reported checking Grafana.",
+  "reported_by": "project owner",
+  "terminal_summary": "PASS: killed worker, expired lease recovery, exact state, durable traces, Prometheus and Grafana"
+}
