@@ -32,11 +32,11 @@ mkdir -p ~/projects
 cd ~/projects
 git clone https://github.com/AshutoshDekatey/banking-data-integration.git
 cd banking-data-integration
-git switch feat/banking-streaming-platform
+git switch intelligent-operations-v0.2
 cp .env.example .env
 ```
 
-The feature branch has the implementation during PR review. Keep `.env` local. Use a new clone or a fresh seed for a new workload.
+The v0.2 branch preserves the original streaming implementation and adds milestone acceptance gates. Keep `.env` local. Use a new clone or a fresh seed for a new workload.
 
 ## 3. Inspect Compose
 
@@ -198,7 +198,7 @@ docker compose --profile orchestration down
 bash scripts/integration.sh
 ```
 
-Expect unit/SQL test results followed by CDC and reconciliation checks, ending with `PASS: CDC, restart, outage, broker reconnect, quarantine, dbt, replay, and backfill`. To inspect a failed stack, use `KEEP_STACK=1 bash scripts/integration.sh` and follow the printed cleanup command. See [evidence](EVIDENCE.md) for executions already performed.
+Expect unit/SQL test results followed by CDC and reconciliation checks, ending with `M1_ACCEPTANCE=...` (status PASS) and `PASS: CDC, restart, outage, broker reconnect, quarantine, dbt, replay, and backfill`. See the [M1 milestone gate](versions/0.2.0.md). To inspect a failed stack, use `KEEP_STACK=1 bash scripts/integration.sh` and follow the printed cleanup command. See [evidence](EVIDENCE.md) for executions already performed.
 
 ## 18. Shut down and keep volumes
 

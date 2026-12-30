@@ -59,6 +59,9 @@ dc run --rm tools python -m banking.verify poison
 dc run --rm dbt build
 dc run --rm tools python -m banking.verify aggregates
 
+# Capture full ordered source/target business state, receipts and quarantine.
+before_replay=$(dc run --rm -T tools python -m banking.m1_acceptance snapshot)
+
 # Reprocess all retained records using a separate group, then compare again.
 dc stop consumer
 dc run -d --name "$project-replay" -e CDC_GROUP="$project-replay" consumer
@@ -67,6 +70,8 @@ docker rm -f "$project-replay"
 dc start consumer
 dc run --rm tools python -m banking.verify state
 dc run --rm tools python -m banking.verify aggregates
+
+after_replay=$(dc run --rm -T tools python -m banking.m1_acceptance snapshot)
 
 # Delete a replica row and repair it without changing CDC offsets.
 dc exec -T target psql -U bank -d target -v ON_ERROR_STOP=1 -c \
@@ -77,4 +82,6 @@ if dc run --rm tools python -m banking.reconcile --strict; then
 fi
 dc run --rm tools python -m banking.reconcile --backfill --strict
 dc run --rm tools python -m banking.verify aggregates
+after_repair=$(dc run --rm -T tools python -m banking.m1_acceptance snapshot)
+dc run --rm -T tools python -m banking.m1_acceptance report "$before_replay" "$after_replay" "$after_repair"
 echo "PASS: CDC, restart, outage, broker reconnect, quarantine, dbt, replay, and backfill"

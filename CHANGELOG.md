@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.2.0 (in progress)
+
+- Preserve the v0.1 streaming baseline and define milestone gates for orchestration,
+  AI investigations, observability and local Kubernetes deployment.
+- Strengthen the M1 integration drill with exact-state SHA-256 fingerprints and
+  a machine-readable acceptance result; test that altered state or receipts fail.
+- 31 tests passed, one DB test skipped; full Compose acceptance pending.
+
 ## 0.1.0
 
 - Added the FastAPI transaction service, PostgreSQL schemas, Debezium registration, and three-partition Redpanda CDC topic.

@@ -1,4 +1,4 @@
-# Banking Data Integration & Streaming Platform
+# Real-Time Intelligent Banking Operations Platform
 
 A fictional bank streams committed PostgreSQL transaction changes into analytical PostgreSQL. FastAPI generates source activity, Debezium tails the WAL, Redpanda transports keyed events, and a Python consumer materializes versioned state. dbt exposes SQL analytics. Optional Airflow workflows reconcile the replica and repair missing active rows.
 
@@ -13,6 +13,19 @@ flowchart TD
     AF[Airflow reconciliation] --> SRC
     AF --> PG
 ```
+
+## Flagship development — v0.2
+
+This branch expands the verified v0.1 streaming foundation into an intelligent
+operations platform. Read the [milestone plan and M1 acceptance](docs/versions/0.2.0.md).
+The full local integration gate is:
+
+```bash
+bash scripts/integration.sh
+```
+
+The agent, monitoring dashboards and Kubernetes integration are planned next;
+the diagram above describes the current streaming foundation, not completed v0.2 AI functionality.
 
 ## Run locally
 
