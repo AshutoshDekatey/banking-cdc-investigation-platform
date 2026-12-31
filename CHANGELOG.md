@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.2.1 — M6 advisory evaluations (live revision 2: FAIL, 4/6)
+## 0.2.1 — M6 advisory evaluations (final iteration: FAIL, 2/6)
 
 - Reuse the existing M3 LLM advisory request/validator in a bounded opt-in
   DeepEval suite; validate exact outcome, citations and review requirement.
@@ -23,7 +23,9 @@
 - Revision 3: project bounded historical/current comparison facts, policy
   availability and mandatory human-review context; prohibit unsupported negative
   financial claims. 70 regression tests passed (4 skipped), 10 isolated eval
-  tests passed; thresholds and fixtures unchanged, live rerun pending.
+  tests passed; thresholds and fixtures unchanged. Owner-reported third run
+  scored 2/6. Best observed 4/6, overall status FAIL; no further tuning on the
+  same six development fixtures.
 
 ## 0.2.0 (in progress)
 

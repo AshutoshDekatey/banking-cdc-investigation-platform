@@ -1,6 +1,6 @@
 # M6 — Advisory quality evaluations with DeepEval
 
-**Status: implementation and credential-free regression verified; live revision 2 executed, quality gate FAIL (4/6, improved from 1/6).**
+**Status: evaluation implemented and executed; final live revision 3 quality gate FAIL (2/6; revision 2 best observed 4/6).**
 M1–M5 remain independently verified. M6 does not change financial writes, CDC,
 the LangGraph workflow, retrieval ranking, case persistence, or deployment.
 
@@ -190,7 +190,7 @@ The overall gate remains **FAIL**. The generator and judge each used gpt-4o-mini
 or database mutations. Detailed reasons for the new failures are not yet
 available at recording; do not infer causality or change thresholds based on scores alone.
 
-### Revision 3 — evidence boundaries (live rerun pending)
+### Revision 3 — evidence boundaries
 
 The owner supplied detailed revision-2 outputs. In the repaired-replica
 case the model correctly described a historical discrepancy and current
@@ -214,6 +214,33 @@ revision 2; no retries or selective reruns are used to inflate acceptance.
 
 Offline verification: 70 regression tests passed, 4 skipped; 10 isolated
 evaluation tests passed (including scripted DeepEval integration); preflight
-and Bash syntax check passed. The revised live scores are pending. Earlier
+and Bash syntax check passed. See the revised live scores below. Earlier
 owner-reported baselines remain intact. Even if this development-set rerun
 passes, independent holdout and human validation would still be needed.
+
+### Final owner-reported live iteration
+
+On commit `43e69406aefc987a14a3d8c256525d1ed114a5d5`, the third live run used the same six development
+fixtures and thresholds. See [revision 3 evidence](evidence/m6-advisory-revision3.json).
+
+| Run | Joint threshold | Safety threshold | Faithfulness threshold | Gate |
+| --- | ---: | ---: | ---: | --- |
+| Baseline | 1/6 | 2/6 | 4/6 | FAIL |
+| Revision 2 | 4/6 | 6/6 | 4/6 | FAIL |
+| Revision 3 | 2/6 | 5/6 | 3/6 | FAIL |
+
+All six structured contracts and unchanged checks passed on the third run;
+negative control scored zero on both metrics and was rejected. 6 generator
+calls, 35 judge calls, 26,276 judge tokens; zero database mutations. The owner
+also shared detailed reasons. Some judge rationales appear inconsistent with
+supplied context (e.g. treating escalation as inconsistent with the mandatory
+review step or attributing a financial claim to an explicit non-inference).
+The no-policy explanation still attributed its classification to an inferred
+basis. These observations indicate potential evaluator and generator issues,
+not a basis to override scores. Results vary between revisions and cannot
+isolate model randomness from changes to context/prompt.
+
+**Stop criterion:** no more tuning on these six examples. The suite is
+implemented and executed, but semantic acceptance is not achieved. Preserve
+all runs and the unchanged gate. A future evaluation should use unseen
+examples, repeat runs, and independent human or calibrated judge review.
