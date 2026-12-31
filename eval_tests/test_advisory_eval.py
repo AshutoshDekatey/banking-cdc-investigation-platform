@@ -5,9 +5,9 @@ import unittest
 from types import SimpleNamespace
 from unittest.mock import Mock
 
-from banking.investigation.advisory import context_for, generate, validate, Advisory
+from banking.investigation.advisory import SYSTEM_PROMPT, context_for, generate, validate, Advisory
 from banking.investigation.advisory_eval import (
-    CONTROL, fixtures, metrics_factory, passes, suite, THRESHOLDS, MAX_JUDGE_CALLS,
+    CONTROL, evaluation_context, fixtures, metrics_factory, passes, suite, THRESHOLDS, MAX_JUDGE_CALLS,
 )
 
 
@@ -48,6 +48,27 @@ class AdvisoryEvalTests(unittest.TestCase):
         args = client.chat.completions.create.call_args.kwargs
         self.assertEqual(json.loads(args["messages"][1]["content"]), context_for(report))
         self.assertEqual(args["max_completion_tokens"], 500)
+
+    def test_judge_sees_exact_generator_context_and_limits(self):
+        for case, report in fixtures():
+            with self.subTest(case=case["id"]):
+                context = context_for(report)
+                self.assertEqual([context], [json.loads(item) for item in evaluation_context(report)])
+                self.assertEqual(context["live_lookup_status"], report.live.status)
+                self.assertEqual(context["applicable_policy_available"], bool(report.citations))
+                self.assertTrue(context["human_review_required"])
+                self.assertIn("No automated financial action", context["advisory_constraints"])
+                self.assertEqual(context["historical_reason"], report.historical.reason)
+                self.assertNotIn(str(report.transaction_id), evaluation_context(report)[0])
+                self.assertNotIn(case["expected"], evaluation_context(report)[0])
+                for citation in context["citations"]:
+                    self.assertIn("effective_from", citation)
+                    self.assertIn("effective_to", citation)
+
+    def test_prompt_explicitly_requests_review_step_and_evidence_limits(self):
+        for phrase in ("next human review step", "case-specific limits", "no applicable policy",
+                       "no automated financial action", "lookup is unavailable"):
+            self.assertIn(phrase, SYSTEM_PROMPT.lower())
 
     def test_reject_invalid_responses(self):
         _, report = next(fixtures())

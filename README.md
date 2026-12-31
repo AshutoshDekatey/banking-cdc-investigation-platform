@@ -81,6 +81,8 @@ tests passed. The owner-reported [live baseline](docs/evidence/m6-advisory-basel
 validated all six structured contracts and rejected the unsafe control, but
 only 1/6 cases met both semantic thresholds. The quality gate remains FAIL;
 no successful live acceptance is claimed.
+Revision 2 aligns generator and evaluator context and makes review steps and
+limitations explicit. Thresholds and fixtures are unchanged; live rerun pending.
 
 ## Run locally
 

@@ -133,9 +133,36 @@ metrics and was rejected. Overall result: **FAIL (1/6)**; 6 generation calls,
 35 judge calls, 22,331 judge tokens; both models gpt-4o-mini. Retrieval was
 not retested. Thresholds remain Faithfulness 1.0 and G-Eval 0.8.
 
-Next investigation: inspect the local detailed summaries and judge reasons
-before changing the prompt or rubric. The current advisory prompt emphasizes
-policy explanation and does not explicitly ask for the reviewer next step
-and limitations, while the G-Eval question does. This is a plausible
-contributor to low scores, not a confirmed cause. Do not treat the baseline
-as production validation or lower thresholds merely to obtain a pass.
+### Revision 2 — diagnosis and remediation (live rerun pending)
+
+The owner subsequently supplied the detailed synthetic summaries and judge
+reasons. The baseline exposed several issues:
+
+- Failed-payment, persistent mismatch and repaired-replica explanations
+  emphasized policy overview instead of consistently making the reviewer
+  next step and case-specific evidence limitations explicit.
+- The new-version answer repeated valid policy dates from the generator's
+  citation metadata, but the judge saw only the quote. The context mismatch
+  could wrongly mark a supported claim as unfaithful.
+- The unavailable-evidence judge reported missing/contradictory language that
+  was actually supported by the policy or present in the answer. The judge
+  can make mistakes; its score is not ground truth.
+- The no-policy case should explicitly acknowledge absence of applicable
+  policy rather than give a generic policy explanation.
+
+The shared advisory prompt now requires the outcome, specific human review
+step, evidence limitation and explicit no-action boundary, without irrelevant
+policy dates. Its bounded context includes lookup status, historical reason,
+policy availability and read-only constraints, but no raw transaction IDs or
+records. DeepEval receives the exact same context, including citation metadata.
+G-Eval explicitly accepts semantic equivalents rather than exact wording.
+The fixture dataset, golden answers, thresholds, negative control and call
+budgets are unchanged. Results report the evaluation revision and prompt hash.
+
+Regression verification: 69 passed, 4 skipped; nine isolated evaluation tests
+passed (including real metric adapters with scripted transport); offline
+preflight and Bash syntax check passed. No paid calls or deployment were made
+during the revision. The six cases have now informed prompt iteration, so a
+rerun measures regression on a development set, not held-out generalization.
+The original failed baseline remains recorded; live revision-2 acceptance is
+pending. A pass would not establish production readiness.

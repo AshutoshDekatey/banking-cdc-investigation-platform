@@ -13,6 +13,11 @@
 - Recorded owner-reported live baseline: 6/6 structured contracts and unchanged
   reports; unsafe negative control rejected; 1/6 joint semantic passes. The
   M6 quality gate failed; thresholds and implementation are unchanged.
+- Revision 2: use identical bounded generator/judge context, specify human
+  reviewer steps and evidence limits, and clarify semantic rubric wording.
+  Preserve baseline, fixtures and thresholds; report prompt hash and revision.
+  69 regression tests passed (4 skipped), nine isolated eval tests passed;
+  live rerun pending.
 
 ## 0.2.0 (in progress)
 
