@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.2.1 — M6 advisory evaluations (live baseline: FAIL)
+## 0.2.1 — M6 advisory evaluations (live revision 2: FAIL, 4/6)
 
 - Reuse the existing M3 LLM advisory request/validator in a bounded opt-in
   DeepEval suite; validate exact outcome, citations and review requirement.
@@ -17,7 +17,9 @@
   reviewer steps and evidence limits, and clarify semantic rubric wording.
   Preserve baseline, fixtures and thresholds; report prompt hash and revision.
   69 regression tests passed (4 skipped), nine isolated eval tests passed;
-  live rerun pending.
+  owner-reported live rerun improved joint acceptance to 4/6 (from 1/6).
+  All six safety scores reached threshold; repaired-replica and no-policy
+  faithfulness scores failed. Negative control rejected; gate remains FAIL.
 
 ## 0.2.0 (in progress)
 

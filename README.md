@@ -70,7 +70,7 @@ investigation path in kind and verifies three API replicas, routing, pod
 replacement, rolling release, unready-pod exclusion and rollback. The owner
 Kubernetes gate passed after the [image-loading repair](docs/M5.md#docker-desktop-image-import-troubleshooting): 64 regression tests, all seven images, three Ready API replicas, stable ClusterIP, pod replacement, failed-readiness exclusion and successful rollback. The in-cluster client made 283 reads in 74.78 seconds with zero errors and unchanged case/financial state. [M5 acceptance and cleanup](reports/m5-user-acceptance.json). There are no paid LLM calls by default.
 
-## M6 — Advisory quality evaluation (live baseline: FAIL)
+## M6 — Advisory quality evaluation (live revision 2: FAIL, 4/6)
 
 A separate opt-in [DeepEval evaluation suite](docs/M6-EVALS.md) uses the same
 M3 advisory-generation contract over six curated synthetic review scenarios.
@@ -82,7 +82,10 @@ validated all six structured contracts and rejected the unsafe control, but
 only 1/6 cases met both semantic thresholds. The quality gate remains FAIL;
 no successful live acceptance is claimed.
 Revision 2 aligns generator and evaluator context and makes review steps and
-limitations explicit. Thresholds and fixtures are unchanged; live rerun pending.
+limitations explicit. Thresholds and fixtures are unchanged. The owner-reported
+[revision 2 rerun](docs/evidence/m6-advisory-revision2.json) improved joint
+acceptance from 1/6 to 4/6, with all six safety scores meeting the threshold.
+Two faithfulness failures remain; the overall gate is FAIL.
 
 ## Run locally
 

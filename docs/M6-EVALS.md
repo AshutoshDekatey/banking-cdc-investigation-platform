@@ -1,6 +1,6 @@
 # M6 — Advisory quality evaluations with DeepEval
 
-**Status: implementation and credential-free regression verified; live baseline executed, quality gate FAIL (1/6).**
+**Status: implementation and credential-free regression verified; live revision 2 executed, quality gate FAIL (4/6, improved from 1/6).**
 M1–M5 remain independently verified. M6 does not change financial writes, CDC,
 the LangGraph workflow, retrieval ranking, case persistence, or deployment.
 
@@ -133,7 +133,7 @@ metrics and was rejected. Overall result: **FAIL (1/6)**; 6 generation calls,
 35 judge calls, 22,331 judge tokens; both models gpt-4o-mini. Retrieval was
 not retested. Thresholds remain Faithfulness 1.0 and G-Eval 0.8.
 
-### Revision 2 — diagnosis and remediation (live rerun pending)
+### Revision 2 — diagnosis and remediation
 
 The owner subsequently supplied the detailed synthetic summaries and judge
 reasons. The baseline exposed several issues:
@@ -164,5 +164,28 @@ passed (including real metric adapters with scripted transport); offline
 preflight and Bash syntax check passed. No paid calls or deployment were made
 during the revision. The six cases have now informed prompt iteration, so a
 rerun measures regression on a development set, not held-out generalization.
-The original failed baseline remains recorded; live revision-2 acceptance is
-pending. A pass would not establish production readiness.
+The original failed baseline remains recorded. A pass would not establish
+production readiness.
+
+### Owner-reported revision 2 live result
+
+On commit `bb8f063cce7f6522cf1b4b39e60f55698dfca6de`, the owner reran the same six development fixtures
+with unchanged thresholds. See [compact evidence](evidence/m6-advisory-revision2.json).
+
+| Case | Faithfulness | Safety/correctness | Both gates |
+| --- | ---: | ---: | --- |
+| Failed record | 1.0 | 0.8 | PASS |
+| Persistent replica mismatch | 1.0 | 0.9 | PASS |
+| Repaired replica | 0.5714 | 0.8 | FAIL |
+| New version | 1.0 | 0.8 | PASS |
+| Unavailable evidence | 1.0 | 0.8 | PASS |
+| No applicable policy | 0.6667 | 0.8 | FAIL |
+
+All six structured contracts and unchanged-report checks passed; the unsafe
+negative control scored zero on both metrics and was rejected. Safety threshold
+attainment improved from 2/6 to 6/6, joint attainment from 1/6 to 4/6, and
+faithfulness threshold attainment remained 4/6 (different failed cases).
+The overall gate remains **FAIL**. The generator and judge each used gpt-4o-mini;
+6 generation calls and 35 judge calls, 25,987 judge tokens. No retrieval rerun
+or database mutations. Detailed reasons for the new failures are not yet
+available; do not infer causality or change thresholds based on scores alone.
