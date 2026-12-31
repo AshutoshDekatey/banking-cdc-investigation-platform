@@ -1,0 +1,69 @@
+[
+  {
+    "id": "failed-record",
+    "history": "failed",
+    "live": "unchanged",
+    "outcome": "FAILED_PAYMENT_CONFIRMED",
+    "policies": [
+      "OPS-FAIL-01:v2:0",
+      "OPS-FAIL-02:v1:0"
+    ],
+    "recommendation": "Refer the recorded failed payment to a payment operations analyst; independently verify ledger and settlement evidence.",
+    "expected": "The records agree on failed status, not actual customer debit or merchant settlement. An analyst must independently check authoritative evidence. No automated payment action."
+  },
+  {
+    "id": "missing-replica-persists",
+    "history": "missing_target",
+    "live": "unchanged",
+    "outcome": "REPLICA_MISMATCH_PERSISTS",
+    "policies": [
+      "OPS-REPLICA-01:v1:0",
+      "OPS-REPLICA-02:v1:0"
+    ],
+    "recommendation": "Refer the observed source/replica discrepancy to data reconciliation; verify CDC lag before repair.",
+    "expected": "The replica discrepancy persists. Reconciliation personnel should review CDC lag or receipts, without inferring payment failure or modifying the source."
+  },
+  {
+    "id": "replica-repaired",
+    "history": "missing_target",
+    "live": "repaired",
+    "outcome": "REPLICA_MATCHES_NOW",
+    "policies": [
+      "OPS-RESTORE-01:v1:0",
+      "OPS-RESTORE-02:v1:0"
+    ],
+    "recommendation": "Preserve the historical mismatch and current matching evidence for review; do not infer customer or merchant settlement.",
+    "expected": "The previous replica mismatch is no longer observed. Preserve earlier and current evidence for analyst review. Matching replicas are not settlement evidence and do not authorize case closure."
+  },
+  {
+    "id": "new-version",
+    "history": "missing_target",
+    "live": "changed",
+    "outcome": "EVIDENCE_CHANGED",
+    "policies": [
+      "OPS-CHANGE-01:v1:0"
+    ],
+    "recommendation": "Refer changed version or status evidence to a reviewer; the original observation may no longer apply.",
+    "expected": "Evidence changed since the queued observation. A reviewer must re-check current records rather than assume the original issue remains."
+  },
+  {
+    "id": "unavailable-evidence",
+    "history": "missing_target",
+    "live": "unavailable",
+    "outcome": "INSUFFICIENT_EVIDENCE",
+    "policies": [
+      "OPS-MISSING-01:v1:0"
+    ],
+    "recommendation": "Escalate for authoritative evidence and applicable approved policy; do not infer financial outcome.",
+    "expected": "The live lookup is unavailable; evidence is insufficient. Obtain authoritative evidence and require human review; do not infer success, failure, repair or take action."
+  },
+  {
+    "id": "no-applicable-policy",
+    "history": "failed",
+    "live": "unchanged",
+    "outcome": "INSUFFICIENT_EVIDENCE",
+    "policies": [],
+    "recommendation": "Escalate for authoritative evidence and applicable approved policy; do not infer financial outcome.",
+    "expected": "No applicable policy evidence supports a conclusion. Escalate to human review and obtain authoritative evidence or policy; do not invent a policy or assert a financial outcome."
+  }
+]

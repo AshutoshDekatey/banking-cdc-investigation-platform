@@ -1,0 +1,5 @@
+# Isolated from the operational/embedding dependencies. No API calls at install.
+deepeval==3.7.2
+openai==2.15.0
+pydantic==2.11.7
+socksio==1.0.0

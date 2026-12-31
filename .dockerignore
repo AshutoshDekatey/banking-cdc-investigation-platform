@@ -8,3 +8,7 @@ analytics/logs
 analytics/.user.yml
 .cache/
 .pytest_cache/
+
+.venv-eval
+.venv-core
+.deepeval*

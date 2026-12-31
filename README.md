@@ -70,6 +70,15 @@ investigation path in kind and verifies three API replicas, routing, pod
 replacement, rolling release, unready-pod exclusion and rollback. The owner
 Kubernetes gate passed after the [image-loading repair](docs/M5.md#docker-desktop-image-import-troubleshooting): 64 regression tests, all seven images, three Ready API replicas, stable ClusterIP, pod replacement, failed-readiness exclusion and successful rollback. The in-cluster client made 283 reads in 74.78 seconds with zero errors and unchanged case/financial state. [M5 acceptance and cleanup](reports/m5-user-acceptance.json). There are no paid LLM calls by default.
 
+## M6 — Advisory quality evaluation (live acceptance pending)
+
+A separate opt-in [DeepEval evaluation suite](docs/M6-EVALS.md) uses the same
+M3 advisory-generation contract over six curated synthetic review scenarios.
+It tests exact JSON/citation invariants, faithfulness, case safety/correctness
+and rejection of an unsafe fabricated refund. No operational stack restart
+or financial writes are required. Authoring regression and metric-adapter
+tests passed; live generator/judge acceptance is pending.
+
 ## Run locally
 
 ```bash

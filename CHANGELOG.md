@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.2.1 — M6 advisory evaluations (live acceptance pending)
+
+- Reuse the existing M3 LLM advisory request/validator in a bounded opt-in
+  DeepEval suite; validate exact outcome, citations and review requirement.
+- Evaluate six curated synthetic report fixtures with Faithfulness and G-Eval
+  case safety/correctness, plus a fabricated-refund negative control.
+- Separate the evaluation environment from the operational images; add
+  credential-free tests/CI, explicit live opt-in and a local JSON report.
+- Authoring regression passed (67 passed, 4 skipped); all seven isolated
+  evaluation tests passed with scripted judge transport. Live acceptance is
+  pending; no live metrics are claimed.
+
 ## 0.2.0 (in progress)
 
 - Preserve the v0.1 streaming baseline and define milestone gates for orchestration,

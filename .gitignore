@@ -7,3 +7,6 @@ analytics/logs/
 *.pyc
 analytics/.user.yml
 .cache/
+.venv-*/
+.deepeval/
+.deepeval*
