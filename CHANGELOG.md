@@ -20,6 +20,10 @@
   owner-reported live rerun improved joint acceptance to 4/6 (from 1/6).
   All six safety scores reached threshold; repaired-replica and no-policy
   faithfulness scores failed. Negative control rejected; gate remains FAIL.
+- Revision 3: project bounded historical/current comparison facts, policy
+  availability and mandatory human-review context; prohibit unsupported negative
+  financial claims. 70 regression tests passed (4 skipped), 10 isolated eval
+  tests passed; thresholds and fixtures unchanged, live rerun pending.
 
 ## 0.2.0 (in progress)
 

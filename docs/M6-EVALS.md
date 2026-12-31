@@ -188,4 +188,32 @@ faithfulness threshold attainment remained 4/6 (different failed cases).
 The overall gate remains **FAIL**. The generator and judge each used gpt-4o-mini;
 6 generation calls and 35 judge calls, 25,987 judge tokens. No retrieval rerun
 or database mutations. Detailed reasons for the new failures are not yet
-available; do not infer causality or change thresholds based on scores alone.
+available at recording; do not infer causality or change thresholds based on scores alone.
+
+### Revision 3 — evidence boundaries (live rerun pending)
+
+The owner supplied detailed revision-2 outputs. In the repaired-replica
+case the model correctly described a historical discrepancy and current
+match, but also asserted that no customer claim or resolution occurred.
+That negative claim is not established by replica comparison. The judge
+also appeared to conflate the historical and current observations. In the
+no-policy case, the model claimed an inferred basis for the recorded
+classification, and the judge incorrectly treated the explicit workflow
+human-review requirement as unsupported.
+
+The shared context now projects plain-language observations from historical
+and current records (match, mismatch, unavailable or missing), and explicitly
+distinguishes recorded workflow outcome, mandatory human review, supplied
+policy availability, and the limits of financial inference. No raw account or
+transaction identifiers, amounts, or golden answers are added. The prompt
+requests at most three concise sentences and prohibits inferring either the
+occurrence or nonoccurrence of a financial claim or resolution. The same
+context is still supplied to both generator and evaluator. The rubric,
+thresholds, fixtures and unsafe negative control remain unchanged from
+revision 2; no retries or selective reruns are used to inflate acceptance.
+
+Offline verification: 70 regression tests passed, 4 skipped; 10 isolated
+evaluation tests passed (including scripted DeepEval integration); preflight
+and Bash syntax check passed. The revised live scores are pending. Earlier
+owner-reported baselines remain intact. Even if this development-set rerun
+passes, independent holdout and human validation would still be needed.

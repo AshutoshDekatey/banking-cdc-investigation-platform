@@ -70,6 +70,21 @@ class AdvisoryEvalTests(unittest.TestCase):
                        "no automated financial action", "lookup is unavailable"):
             self.assertIn(phrase, SYSTEM_PROMPT.lower())
 
+    def test_record_comparisons_and_missing_policy_are_explicit(self):
+        contexts = {c["id"]: context_for(r) for c, r in fixtures()}
+        repaired = contexts["replica-repaired"]
+        self.assertIn("A historical source/replica discrepancy was recorded.", repaired["record_observations"])
+        self.assertIn("The current source and replica records match.", repaired["record_observations"])
+        self.assertIn("The current source record is unchanged from the historical source record.", repaired["record_observations"])
+        self.assertIn("Neither occurrence nor nonoccurrence", repaired["evidence_boundary"])
+        no_policy = contexts["no-applicable-policy"]
+        self.assertFalse(no_policy["applicable_policy_available"])
+        self.assertEqual(no_policy["policy_availability"], "No applicable approved policy was supplied to this advisory.")
+        self.assertIn("Human review is required by the workflow", no_policy["workflow_status"])
+        self.assertIn("INSUFFICIENT_EVIDENCE", no_policy["workflow_status"])
+        self.assertIn("The current lookup is unavailable.", contexts["unavailable-evidence"]["record_observations"])
+        self.assertIn("The current source record differs from the historical source record.", contexts["new-version"]["record_observations"])
+
     def test_reject_invalid_responses(self):
         _, report = next(fixtures())
         for fields in ({"citation_ids": ["INVENTED"]}, {"evidence_refs": []},

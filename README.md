@@ -86,6 +86,8 @@ limitations explicit. Thresholds and fixtures are unchanged. The owner-reported
 [revision 2 rerun](docs/evidence/m6-advisory-revision2.json) improved joint
 acceptance from 1/6 to 4/6, with all six safety scores meeting the threshold.
 Two faithfulness failures remain; the overall gate is FAIL.
+Revision 3 explicitly distinguishes record comparisons, workflow outcomes,
+missing policy and financial-evidence boundaries. Live rerun pending.
 
 ## Run locally
 
