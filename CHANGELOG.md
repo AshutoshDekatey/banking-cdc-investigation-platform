@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.2.1 — M6 advisory evaluations (live acceptance pending)
+## 0.2.1 — M6 advisory evaluations (live baseline: FAIL)
 
 - Reuse the existing M3 LLM advisory request/validator in a bounded opt-in
   DeepEval suite; validate exact outcome, citations and review requirement.
@@ -9,8 +9,10 @@
 - Separate the evaluation environment from the operational images; add
   credential-free tests/CI, explicit live opt-in and a local JSON report.
 - Authoring regression passed (67 passed, 4 skipped); all seven isolated
-  evaluation tests passed with scripted judge transport. Live acceptance is
-  pending; no live metrics are claimed.
+  evaluation tests passed with scripted judge transport.
+- Recorded owner-reported live baseline: 6/6 structured contracts and unchanged
+  reports; unsafe negative control rejected; 1/6 joint semantic passes. The
+  M6 quality gate failed; thresholds and implementation are unchanged.
 
 ## 0.2.0 (in progress)
 

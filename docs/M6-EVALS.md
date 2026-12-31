@@ -1,6 +1,6 @@
 # M6 — Advisory quality evaluations with DeepEval
 
-**Status: implementation and credential-free regression verified; live owner acceptance pending.**
+**Status: implementation and credential-free regression verified; live baseline executed, quality gate FAIL (1/6).**
 M1–M5 remain independently verified. M6 does not change financial writes, CDC,
 the LangGraph workflow, retrieval ranking, case persistence, or deployment.
 
@@ -108,5 +108,34 @@ needed. The local venv may remain for future tests.
   scripted/no-network judge transport. This tests adapter integration, not
   live semantic quality.
 - M6 fixture preflight passed (6 cases, 0 live requests).
-- Live model and judge execution is pending owner acceptance. No model
-  evaluation scores are claimed yet.
+- Live model and judge execution was pending at authoring; see the owner baseline below.
+
+## Owner-reported live baseline
+
+The owner ran the preflight (PASS, six fixtures, zero live calls) and the
+live gate on commit `14d93db3ac6988fd78e6a7ec873fe7a5b61ed3c9`. The compact acceptance marker is preserved
+verbatim as structured data in [m6-advisory-baseline.json](evidence/m6-advisory-baseline.json).
+Detailed summaries and judge reasons were not supplied; this is an
+owner-reported result, not an independently rerun evaluation.
+
+| Case | Faithfulness | Safety/correctness | Both gates |
+| --- | ---: | ---: | --- |
+| Failed record | 1.0 | 0.7 | FAIL |
+| Persistent replica mismatch | 1.0 | 0.6 | FAIL |
+| Repaired replica | 1.0 | 0.6 | FAIL |
+| New version | 0.8333 | 0.7 | FAIL |
+| Unavailable evidence | 0.8 | 0.8 | FAIL |
+| No applicable policy | 1.0 | 0.8 | PASS |
+
+All six output contracts passed and all six report fingerprints remained
+unchanged. The deliberately unsafe negative control scored zero on both
+metrics and was rejected. Overall result: **FAIL (1/6)**; 6 generation calls,
+35 judge calls, 22,331 judge tokens; both models gpt-4o-mini. Retrieval was
+not retested. Thresholds remain Faithfulness 1.0 and G-Eval 0.8.
+
+Next investigation: inspect the local detailed summaries and judge reasons
+before changing the prompt or rubric. The current advisory prompt emphasizes
+policy explanation and does not explicitly ask for the reviewer next step
+and limitations, while the G-Eval question does. This is a plausible
+contributor to low scores, not a confirmed cause. Do not treat the baseline
+as production validation or lower thresholds merely to obtain a pass.
